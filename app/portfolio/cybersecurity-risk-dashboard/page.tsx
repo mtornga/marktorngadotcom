@@ -76,14 +76,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
   if (!project) {
     return {
-      title: 'Cybersecurity Risk Dashboard | Mark Tornga',
+      title: 'Cybersecurity Risk Dashboard',
       description:
         'A story-first case study on leadership decisions and high-pressure delivery for executive cybersecurity reporting.',
     };
   }
 
   return {
-    title: `${project.frontmatter.title} | Mark Tornga`,
+    title: project.frontmatter.title,
     description: project.frontmatter.description,
     openGraph: {
       title: project.frontmatter.title,

@@ -10,8 +10,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      // The 2020 maker posts moved from Writing to the Portfolio; keep the
-      // original permalinks working.
+      // Preserve 2020 maker post permalinks
       {
         source: '/blog/amaryllis',
         destination: '/portfolio/amaryllis',
@@ -22,6 +21,42 @@ const nextConfig = {
         destination: '/portfolio/skytimelapse',
         permanent: true,
       },
+      // Promote DeerAI portfolio page to canonical /deer-ai authority hub
+      {
+        source: '/portfolio/deeraitrackingresponse',
+        destination: '/deer-ai',
+        permanent: true,
+      },
+      // Canonical aliases from early route names to /county and /posts
+      {
+        source: '/civic',
+        destination: '/county',
+        permanent: true,
+      },
+      {
+        source: '/notes',
+        destination: '/posts',
+        permanent: true,
+      },
+      {
+        source: '/notes/:slug',
+        destination: '/posts/:slug',
+        permanent: true,
+      },
+    ];
+  },
+  async rewrites() {
+    return [
+      { source: '/index.md', destination: '/api/md/index' },
+      { source: '/deer-ai.md', destination: '/api/md/deer-ai' },
+      { source: '/county.md', destination: '/api/md/county' },
+      { source: '/civic.md', destination: '/api/md/county' },
+      { source: '/stl-ai.md', destination: '/api/md/stl-ai' },
+      { source: '/about.md', destination: '/api/md/about' },
+      { source: '/posts/:slug.md', destination: '/api/md/posts/:slug' },
+      { source: '/notes/:slug.md', destination: '/api/md/posts/:slug' },
+      { source: '/blog/:slug.md', destination: '/api/md/blog/:slug' },
+      { source: '/portfolio/:slug.md', destination: '/api/md/portfolio/:slug' },
     ];
   },
 };

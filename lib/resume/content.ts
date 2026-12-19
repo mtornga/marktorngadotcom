@@ -130,13 +130,14 @@ export const resumeMetrics: ResumeMetric[] = [
 ];
 
 export const currentWork = {
-  title: 'Current Work',
-  role: 'Tableau Implementation Consultant (Contract)',
-  company: 'Abstrakt Cloud Solutions',
-  dates: 'Nov 2025 - Present',
+  title: 'Current Role',
+  role: 'Lead Analytics Engineer',
+  company: 'Mercy',
+  dates: '2026 - Present',
+  // Expand these bullets with additional Mercy Lead Analytics Engineer work as needed.
   bullets: [
-    'Support Salesforce-funded Tableau Cloud jump starts with a focus on connectivity, semantic modeling readiness, and governance foundations.',
-    'Partner with CFOs, engineering leaders, and Salesforce admins to de-risk implementation architecture and migration decisions.',
+    'Lead analytics engineering, novel tool development, deployment infrastructure, and applied AI implementation across Provider Analytics.',
+    'Build production analytical and decision-intelligence solutions that accelerate internal workflows and stakeholder self-service reporting.',
   ],
 };
 
@@ -178,6 +179,16 @@ export const aiProjectHighlights: ResumeProject[] = [
 
 export const experience: ResumeExperience[] = [
   {
+    company: 'Mercy',
+    role: 'Lead Analytics Engineer',
+    dates: '2026 - Present',
+    location: 'St. Louis, MO',
+    bullets: [
+      'Lead novel tool development, deployment infrastructure, and applied AI implementation across Provider Analytics.',
+      'Deliver analytical and decision-intelligence workflows combining AI augmentation with stakeholder self-service reporting.',
+    ],
+  },
+  {
     company: 'Core and Main',
     role: 'Senior Manager, Data Analytics | Manager, Data Analytics',
     dates: '2023 - 2025',
@@ -205,7 +216,7 @@ export const experience: ResumeExperience[] = [
     ],
   },
   {
-    company: 'Unyson Logistics',
+    company: 'Hub Group',
     role: 'Manager, Business Intelligence Analyst',
     dates: '2016 - 2018',
     location: 'St. Louis, MO',
@@ -300,6 +311,15 @@ export const resumePdfSkillClusters: ResumePdfSkillCluster[] = [
 
 export const resumePdfExperience: ResumePdfExperienceEntry[] = [
   {
+    company: 'Mercy',
+    role: 'Lead Analytics Engineer (2026 - Present)',
+    location: 'St. Louis, MO',
+    bullets: [
+      'Lead novel tool development, deployment infrastructure, and applied AI implementation across Provider Analytics.',
+      'Deliver analytical and decision-intelligence workflows combining AI augmentation with stakeholder self-service reporting.',
+    ],
+  },
+  {
     company: 'Core and Main',
     role: 'Senior Manager, Data Analytics (2025) | Manager, Data Analytics (2023 - 2025)',
     location: 'St. Louis, MO',
@@ -324,15 +344,7 @@ export const resumePdfExperience: ResumePdfExperienceEntry[] = [
     ],
   },
   {
-    company: 'Abstrakt Cloud Solutions',
-    role: 'Tableau Consultant (Contract)',
-    location: 'St. Louis, MO',
-    bullets: [
-      'Delivered Tableau implementation and stakeholder advisory across concurrent Jump Start engagements.',
-    ],
-  },
-  {
-    company: 'Unyson Logistics',
+    company: 'Hub Group',
     role: 'Manager, Business Intelligence Analyst (2016 - 2018)',
     location: 'St. Louis, MO',
     bullets: [
@@ -381,13 +393,17 @@ export const resumePdfProjects: ResumePdfProjectEntry[] = [
 ];
 
 export const currentWorkExtendedBullets: string[] = [
-  'Configured Tableau Cloud authentication, creator access, and secure data connectivity for Salesforce and SQL Server environments.',
-  'Implemented foundational Salesforce object models for scalable downstream analytics and Tableau Pulse readiness.',
-  'Led cloud-to-database troubleshooting across IP safelisting, driver alignment, and Bridge-vs-direct connector decisions.',
-  'Advised migration strategy from vendor-hosted Tableau Server deployments and created implementation readiness plans with CFO, engineering, and admin stakeholders.',
+  'Partner directly with healthcare leadership to translate complex provider-analytics nuance into reliable production pipelines.',
+  'Design repeatable deployment patterns and evaluation practices for practical AI tooling.',
 ];
 
 export const resumeExpandedExperienceNotes: ResumeExpandedExperienceNote[] = [
+  {
+    company: 'Mercy',
+    notes: [
+      'Served as a technical leader in novel tool development, deployment infrastructure, and practical AI implementation across Provider Analytics.',
+    ],
+  },
   {
     company: 'Core and Main',
     notes: [
@@ -407,7 +423,7 @@ export const resumeExpandedExperienceNotes: ResumeExpandedExperienceNote[] = [
     ],
   },
   {
-    company: 'Unyson Logistics',
+    company: 'Hub Group',
     notes: [
       'Owned analyst recruiting, technical onboarding, and coaching programs for a BI team of up to 11 analysts.',
       'Built practical enablement curricula for technical and non-technical users across SQL, Excel, Tableau, and Alteryx.',
@@ -549,11 +565,6 @@ export const resumeQuoteLibrary: ResumeQuote[] = [
     quote:
       'Mark rapidly helped a healthcare client go from drowning in 23,000 unpaid claims to visibility and automation that reduced backlog to under 8,000.',
     attribution: 'Client VP, Fortune 50 Health Insurer',
-  },
-  {
-    quote:
-      'Mark took a freelance role to support our Tableau practice and made an immediate impact with high-quality delivery and expertise.',
-    attribution: 'VP of Delivery, Abstrakt Cloud Solutions',
   },
 ];
 

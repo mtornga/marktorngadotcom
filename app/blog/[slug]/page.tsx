@@ -39,7 +39,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${post.frontmatter.title} | Mark Tornga`,
+    title: post.frontmatter.title,
     description: post.frontmatter.description,
     authors: post.frontmatter.author
       ? [{ name: post.frontmatter.author }]
@@ -72,17 +72,20 @@ export default async function PostPage({ params }: PostPageProps) {
       <Container size={isReadable ? 'sm' : 'md'}>
         {/* Post Header */}
         <header className="mb-12">
-          <Link
-            href="/blog"
-            className={cn(
-              'transition-colors font-bold mb-6 inline-block',
-              isReadable
-                ? 'text-zinc-700 hover:text-zinc-900'
-                : 'text-neo-primary hover:text-neo-accent'
-            )}
-          >
-            &larr; Back to Writing
-          </Link>
+          <div className="mb-6 flex items-center justify-between font-mono text-xs">
+            <Link
+              href="/blog"
+              className="text-ink-muted hover:text-ai-accent font-semibold"
+            >
+              &larr; Back to Writing
+            </Link>
+            <a
+              href={`/blog/${slug}.md`}
+              className="text-ink-faint underline underline-offset-2 hover:text-ai-accent"
+            >
+              Raw Markdown (.md)
+            </a>
+          </div>
 
           {frontmatter.heroImage && (
             <div
@@ -130,10 +133,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
           <h1
             className={cn(
-              'font-heading font-bold text-4xl md:text-5xl mt-2 mb-4',
-              isReadable
-                ? 'text-zinc-900 tracking-tight'
-                : 'text-neo-primary transform -rotate-1'
+              'font-heading font-bold text-4xl md:text-5xl mt-2 mb-4 tracking-tight text-ink'
             )}
           >
             {frontmatter.title}

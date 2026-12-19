@@ -1,82 +1,104 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Container from '@/components/layout/Container';
-import Card from '@/components/ui/Card';
-import Badge from '@/components/ui/Badge';
+import OpticalBand from '@/components/broadsheet/OpticalBand';
 import { getAllPosts } from '@/lib/content';
+import { SITE_URL } from '@/lib/site-data';
 
 export const metadata: Metadata = {
-  title: 'Writing | Mark Tornga',
-  description: 'Essays and deep dives — film, history, and whatever is worth chasing down.',
+  title: 'Writing',
+  description:
+    'Long-form essays and deep dives by Mark Tornga — film, history, engineering, and whatever is worth chasing down.',
+  alternates: {
+    canonical: `${SITE_URL}/blog`,
+  },
 };
 
 export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
-    <main className="py-20">
-      <Container>
-        {/* Page Header */}
-        <div className="mb-16 text-center">
-          <h1 className="text-neo-primary mb-6 transform -rotate-1">
-            Writing
-          </h1>
-          <p className="text-xl max-w-2xl mx-auto">
-            Essays and deep dives &mdash; film, history, and whatever is worth
-            chasing down. Build logs live in the{' '}
-            <a href="/portfolio" className="neo-link">portfolio</a>.
-          </p>
-        </div>
+    <main className="pb-20 pt-8 md:pt-10">
+      <Container className="space-y-8">
+        <header className="border border-ink bg-surface">
+          <OpticalBand
+            stream="ai"
+            heightClass="h-4"
+            label="04 / LONG-FORM WRITING"
+            spec="Essays & Deep Dives"
+          />
+          <div className="p-6">
+            <h1 className="font-heading text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              Writing
+            </h1>
+            <p className="mt-2 max-w-2xl text-base text-ink-muted">
+              Long-form essays and deep dives—film, history, and whatever is worth chasing
+              down. Frequent short workstream posts live in{' '}
+              <Link href="/posts" className="neo-link">
+                Posts (/posts)
+              </Link>
+              ; technical builds live in the{' '}
+              <Link href="/portfolio" className="neo-link">
+                archive (/portfolio)
+              </Link>
+              .
+            </p>
+          </div>
+        </header>
 
-        {/* Posts Grid */}
         {posts.length > 0 ? (
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2">
             {posts.map((post) => (
-              <Link key={post.slug} href={`/blog/${post.slug}`}>
-                <Card className="h-full hover:shadow-neo-sm hover:-translate-y-1 transition-all duration-200">
-                  {post.frontmatter.heroImage && (
-                    <div className="mb-4 -mx-6 -mt-6 overflow-hidden border-b-4 border-neo-text">
-                      <img
-                        src={post.frontmatter.heroImage}
-                        alt={post.frontmatter.title}
-                        className="w-full h-48 object-cover"
-                      />
-                    </div>
-                  )}
-                  <time className="text-sm text-neo-text/60 font-mono">
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="group flex flex-col border border-rule bg-surface transition-colors hover:border-ink"
+              >
+                {post.frontmatter.heroImage && (
+                  <div className="overflow-hidden border-b border-rule">
+                    <img
+                      src={post.frontmatter.heroImage}
+                      alt={post.frontmatter.title}
+                      className="h-52 w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-5">
+                  <time className="font-mono text-xs text-ink-faint">
                     {new Date(post.frontmatter.date).toLocaleDateString('en-US', {
                       year: 'numeric',
                       month: 'long',
                       day: 'numeric',
                     })}
                   </time>
-                  <h2 className="font-heading font-bold text-2xl mt-2 mb-3 text-neo-primary">
+                  <h2 className="mt-2 font-heading text-2xl font-bold text-ink group-hover:text-ai-700">
                     {post.frontmatter.title}
                   </h2>
                   {post.frontmatter.description && (
-                    <p className="text-neo-text/80 mb-4">
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
                       {post.frontmatter.description}
                     </p>
                   )}
                   {post.frontmatter.tags && post.frontmatter.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
+                    <div className="mt-4 flex flex-wrap gap-1.5 border-t border-rule pt-3">
                       {post.frontmatter.tags.map((tag) => (
-                        <Badge key={tag} variant="default">
-                          {tag}
-                        </Badge>
+                        <span
+                          key={tag}
+                          className="border border-rule bg-paper px-2 py-0.5 font-mono text-[10px] text-ink-muted"
+                        >
+                          #{tag}
+                        </span>
                       ))}
                     </div>
                   )}
-                </Card>
+                </div>
               </Link>
             ))}
           </div>
         ) : (
-          <Card className="text-center py-12">
-            <p className="text-xl text-neo-text/60">
-              No posts yet. Check back soon!
-            </p>
-          </Card>
+          <div className="border border-rule bg-surface p-8 text-center font-mono text-sm text-ink-muted">
+            No essays published yet.
+          </div>
         )}
       </Container>
     </main>

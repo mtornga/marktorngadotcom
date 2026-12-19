@@ -12,22 +12,21 @@ export default function Card({
   children,
   className,
   hover = true,
-  shadowOffset = 8,
   padding = 'md',
   ...props
 }: CardProps) {
   const paddingClasses = {
     sm: 'p-4',
-    md: 'p-6',
-    lg: 'p-8',
+    md: 'p-5 md:p-6',
+    lg: 'p-6 md:p-8',
   };
 
   return (
     <div
       className={cn(
-        'neo-card',
+        'sheet-card',
         paddingClasses[padding],
-        !hover && 'hover:shadow-none hover:transform-none',
+        !hover && 'hover:border-rule hover:shadow-none',
         className
       )}
       {...props}

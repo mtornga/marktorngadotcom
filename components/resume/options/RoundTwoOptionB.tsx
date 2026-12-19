@@ -324,8 +324,8 @@ export default function RoundTwoOptionB() {
         <Card className="max-w-5xl mx-auto" padding="lg" hover={false}>
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h1 className="text-neo-primary mb-1 transform -rotate-1">{resumeIdentity.name}</h1>
-              <p className="text-base text-neo-text/80 max-w-3xl">
+              <h1 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-1">{resumeIdentity.name}</h1>
+              <p className="text-base text-ink-muted max-w-3xl">
                 Practical AI and analytics systems with measurable outcomes, clear architecture decisions, and delivery rigor.
               </p>
             </div>

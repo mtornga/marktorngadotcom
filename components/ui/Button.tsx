@@ -13,8 +13,6 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'primary', size = 'md', children, href, ...props }, ref) => {
-    const baseClasses = 'neo-button';
-
     const variantClasses = {
       primary: 'neo-button-primary',
       secondary: 'neo-button-secondary',
@@ -22,9 +20,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const sizeClasses = {
-      sm: 'text-xs px-4 py-2',
-      md: 'text-sm px-6 py-3',
-      lg: 'text-base px-8 py-4',
+      sm: 'text-[11px] px-3 py-1.5',
+      md: 'text-xs px-4 py-2.5',
+      lg: 'text-xs px-5 py-3',
     };
 
     const classes = cn(
@@ -34,8 +32,14 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     );
 
     if (href) {
+      const isExternal = href.startsWith('http');
       return (
-        <a href={href} className={classes} {...(props as any)}>
+        <a
+          href={href}
+          className={classes}
+          {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          {...(props as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
+        >
           {children}
         </a>
       );

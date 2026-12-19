@@ -1,33 +1,38 @@
+import Link from 'next/link';
 import Container from '@/components/layout/Container';
-import Card from '@/components/ui/Card';
-import Button from '@/components/ui/Button';
+import OpticalBand from '@/components/broadsheet/OpticalBand';
 
 export default function NotFound() {
   return (
-    <main className="py-20 min-h-[60vh] flex items-center">
-      <Container size="md">
-        <Card className="text-center" padding="lg">
-          <div className="text-8xl font-heading font-bold text-neo-primary mb-6 transform -rotate-2">
-            404
+    <main className="flex min-h-[60vh] items-center py-16">
+      <Container size="sm">
+        <div className="border border-ink bg-surface">
+          <OpticalBand stream="county" heightClass="h-5" label="HTTP 404" spec="NOT FOUND" />
+          <div className="p-8 text-center">
+            <p className="font-mono text-5xl font-bold text-ink">404</p>
+            <h1 className="mt-2 font-heading text-2xl font-bold text-ink">
+              Page Not Found
+            </h1>
+            <p className="mx-auto mt-2 max-w-md text-sm text-ink-muted">
+              That path doesn&apos;t exist or moved during the redesign. Jump to one of the
+              main streams below.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link href="/" className="neo-button-primary">
+                Home
+              </Link>
+              <Link href="/posts" className="neo-button-secondary">
+                Posts
+              </Link>
+              <Link href="/deer-ai" className="neo-button-secondary">
+                DeerAI
+              </Link>
+              <Link href="/county" className="neo-button-secondary">
+                County
+              </Link>
+            </div>
           </div>
-          <h1 className="font-heading font-bold text-3xl mb-4">
-            Page Not Found
-          </h1>
-          <p className="text-xl text-neo-text/80 mb-8 max-w-md mx-auto">
-            The page you&apos;re looking for doesn&apos;t exist or has been moved.
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Button href="/" variant="primary">
-              Go Home
-            </Button>
-            <Button href="/portfolio" variant="secondary">
-              View Portfolio
-            </Button>
-            <Button href="/contact" variant="accent">
-              Contact Me
-            </Button>
-          </div>
-        </Card>
+        </div>
       </Container>
     </main>
   );

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { Project } from '@/types/project';
-import Card from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import { statusBadgeVariant } from '@/lib/statusBadge';
 
@@ -11,51 +10,57 @@ interface ProjectCardProps {
 export default function ProjectCard({ project }: ProjectCardProps) {
   const { slug, frontmatter } = project;
   const { title, description, href, heroImage, tags, status } = frontmatter;
-  const cardHref = href || `/portfolio/${slug}`;
+  const cardHref =
+    slug === 'deeraitrackingresponse' ? '/deer-ai' : href || `/portfolio/${slug}`;
 
   return (
-    <Link href={cardHref}>
-      <Card className="group cursor-pointer h-full flex flex-col" padding="md">
-        {/* Hero Image */}
-        {heroImage && (
-          <div className="relative w-full h-48 mb-4 overflow-hidden border-4 border-neo-text">
-            <img
-              src={heroImage}
-              alt={title}
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-          </div>
-        )}
+    <Link
+      href={cardHref}
+      className="group flex h-full flex-col border border-rule bg-surface transition-colors hover:border-ink"
+    >
+      {heroImage && (
+        <div className="relative h-44 w-full overflow-hidden border-b border-rule">
+          <img
+            src={heroImage}
+            alt={title}
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        </div>
+      )}
 
-        {/* Status Badge */}
+      <div className="flex flex-1 flex-col p-5">
         {status && (
-          <div className="mb-3">
+          <div className="mb-2.5">
             <Badge variant={statusBadgeVariant(status)}>{status}</Badge>
           </div>
         )}
 
-        {/* Title */}
-        <h3 className="font-heading font-bold text-2xl mb-3 text-neo-primary group-hover:text-neo-accent transition-colors">
+        <h3 className="font-heading text-xl font-bold tracking-tight text-ink group-hover:text-ai-700">
           {title}
         </h3>
 
-        {/* Description */}
-        <p className="text-base mb-4 flex-grow line-clamp-3">{description}</p>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-muted line-clamp-3">
+          {description}
+        </p>
 
-        {/* Tags */}
         {tags && tags.length > 0 && (
-          <div className="flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-1.5 border-t border-rule pt-3">
             {tags.slice(0, 4).map((tag) => (
-              <Badge key={tag} variant="default">
+              <span
+                key={tag}
+                className="border border-rule bg-paper px-1.5 py-0.5 font-mono text-[10px] text-ink-muted"
+              >
                 {tag}
-              </Badge>
+              </span>
             ))}
             {tags.length > 4 && (
-              <Badge variant="default">+{tags.length - 4}</Badge>
+              <span className="border border-rule bg-paper px-1.5 py-0.5 font-mono text-[10px] text-ink-faint">
+                +{tags.length - 4}
+              </span>
             )}
           </div>
         )}
-      </Card>
+      </div>
     </Link>
   );
 }

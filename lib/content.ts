@@ -3,28 +3,28 @@ import path from 'path';
 import matter from 'gray-matter';
 import { Project, ProjectFrontMatter } from '@/types/project';
 import { Post, PostFrontMatter } from '@/types/post';
+import { FeedItem, Note, NoteFrontMatter } from '@/types/note';
+import { ContentStream } from '@/lib/site-data';
 
 const projectsDirectory = path.join(process.cwd(), 'content/projects');
 const postsDirectory = path.join(process.cwd(), 'content/posts');
+const notesDirectory = path.join(process.cwd(), 'content/notes');
 
-/**
- * Get all project slugs from the content/projects directory
- */
+// ============================================
+// Projects / Builds
+// ============================================
+
 export function getProjectSlugs(): string[] {
   try {
     const files = fs.readdirSync(projectsDirectory);
     return files
       .filter((file) => file.endsWith('.mdx') || file.endsWith('.md'))
       .map((file) => file.replace(/\.mdx?$/, ''));
-  } catch (error) {
-    console.warn('Projects directory not found, returning empty array');
+  } catch {
     return [];
   }
 }
 
-/**
- * Get project data by slug
- */
 export function getProjectBySlug(slug: string): Project | null {
   try {
     const realSlug = slug.replace(/\.mdx?$/, '');
@@ -48,59 +48,41 @@ export function getProjectBySlug(slug: string): Project | null {
   }
 }
 
-/**
- * Get all projects
- */
 export function getAllProjects(): Project[] {
   const slugs = getProjectSlugs();
-  const projects = slugs
+  return slugs
     .map((slug) => getProjectBySlug(slug))
     .filter((project): project is Project => project !== null)
     .sort((a, b) => {
-      // Sort by date, newest first
       const dateA = new Date(a.frontmatter.date || 0);
       const dateB = new Date(b.frontmatter.date || 0);
       return dateB.getTime() - dateA.getTime();
     });
-
-  return projects;
 }
 
-/**
- * Get featured projects
- */
 export function getFeaturedProjects(): Project[] {
-  const allProjects = getAllProjects();
-  return allProjects.filter((project) => project.frontmatter.featured === true);
+  return getAllProjects().filter((project) => project.frontmatter.featured === true);
 }
 
 // ============================================
-// Blog Posts
+// Long-Form Essays (/blog)
 // ============================================
 
-/**
- * Get all post slugs from the content/posts directory
- */
 export function getPostSlugs(): string[] {
   try {
     const files = fs.readdirSync(postsDirectory);
     return files
       .filter((file) => file.endsWith('.mdx') || file.endsWith('.md'))
       .map((file) => file.replace(/\.mdx?$/, ''));
-  } catch (error) {
-    console.warn('Posts directory not found, returning empty array');
+  } catch {
     return [];
   }
 }
 
-/**
- * Get post data by slug
- */
 export function getPostBySlug(slug: string): Post | null {
   try {
     const realSlug = slug.replace(/\.mdx?$/, '');
 
-    // Try .mdx first, then .md
     let fullPath = path.join(postsDirectory, `${realSlug}.mdx`);
     if (!fs.existsSync(fullPath)) {
       fullPath = path.join(postsDirectory, `${realSlug}.md`);
@@ -124,12 +106,9 @@ export function getPostBySlug(slug: string): Post | null {
   }
 }
 
-/**
- * Get all posts sorted by date (newest first)
- */
 export function getAllPosts(): Post[] {
   const slugs = getPostSlugs();
-  const posts = slugs
+  return slugs
     .map((slug) => getPostBySlug(slug))
     .filter((post): post is Post => post !== null)
     .sort((a, b) => {
@@ -137,6 +116,111 @@ export function getAllPosts(): Post[] {
       const dateB = new Date(b.frontmatter.date || 0);
       return dateB.getTime() - dateA.getTime();
     });
+}
 
-  return posts;
+// ============================================
+// Workstream Posts (/posts, stored in content/notes/)
+// ============================================
+
+export function getNoteSlugs(): string[] {
+  try {
+    if (!fs.existsSync(notesDirectory)) {
+      return [];
+    }
+    const files = fs.readdirSync(notesDirectory);
+    return files
+      .filter((file) => file.endsWith('.mdx') || file.endsWith('.md'))
+      .map((file) => file.replace(/\.mdx?$/, ''));
+  } catch {
+    return [];
+  }
+}
+
+export function getNoteBySlug(slug: string): Note | null {
+  try {
+    const realSlug = slug.replace(/\.mdx?$/, '');
+    let fullPath = path.join(notesDirectory, `${realSlug}.mdx`);
+    if (!fs.existsSync(fullPath)) {
+      fullPath = path.join(notesDirectory, `${realSlug}.md`);
+    }
+    if (!fs.existsSync(fullPath)) {
+      return null;
+    }
+
+    const fileContents = fs.readFileSync(fullPath, 'utf8');
+    const { data, content } = matter(fileContents);
+
+    return {
+      slug: realSlug,
+      frontmatter: data as NoteFrontMatter,
+      content,
+    };
+  } catch (error) {
+    console.error(`Error reading note ${slug}:`, error);
+    return null;
+  }
+}
+
+export function getAllNotes(): Note[] {
+  const slugs = getNoteSlugs();
+  return slugs
+    .map((slug) => getNoteBySlug(slug))
+    .filter((note): note is Note => note !== null)
+    .sort((a, b) => {
+      const dateA = new Date(a.frontmatter.date || 0);
+      const dateB = new Date(b.frontmatter.date || 0);
+      return dateB.getTime() - dateA.getTime();
+    });
+}
+
+export function getNotesByStream(stream: ContentStream): Note[] {
+  return getAllNotes().filter((note) => {
+    if (stream === 'county' || stream === 'civic') {
+      return note.frontmatter.stream === 'county' || note.frontmatter.stream === 'civic';
+    }
+    if (stream === 'ai' || stream === 'stl') {
+      return note.frontmatter.stream === 'ai' || note.frontmatter.stream === 'stl';
+    }
+    return note.frontmatter.stream === stream;
+  });
+}
+
+/**
+ * Unified chronological feed combining workstream posts and long-form essays.
+ */
+export function getUnifiedFeed(): FeedItem[] {
+  const noteItems: FeedItem[] = getAllNotes().map((note) => ({
+    id: `post-${note.slug}`,
+    kind: 'note',
+    stream: note.frontmatter.stream === 'civic' ? 'county' : note.frontmatter.stream,
+    slug: note.slug,
+    href: `/posts/${note.slug}`,
+    title: note.frontmatter.title,
+    date: note.frontmatter.date,
+    summary: note.frontmatter.summary,
+    tags: note.frontmatter.tags ?? [],
+    thumbnail: note.frontmatter.thumbnail,
+    thumbnailAlt: note.frontmatter.thumbnailAlt,
+    thumbnailMetric: note.frontmatter.thumbnailMetric,
+    syndication: note.frontmatter.syndication,
+  }));
+
+  const essayItems: FeedItem[] = getAllPosts().map((post) => ({
+    id: `essay-${post.slug}`,
+    kind: 'essay',
+    stream: 'writing',
+    slug: post.slug,
+    href: `/blog/${post.slug}`,
+    title: post.frontmatter.title,
+    date: post.frontmatter.date,
+    summary: post.frontmatter.description ?? '',
+    tags: post.frontmatter.tags ?? [],
+    thumbnail: post.frontmatter.heroImage,
+    thumbnailAlt: post.frontmatter.title,
+    thumbnailMetric: 'ESSAY',
+  }));
+
+  return [...noteItems, ...essayItems].sort(
+    (a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime()
+  );
 }

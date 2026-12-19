@@ -34,7 +34,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.frontmatter.title} | Mark Tornga`,
+    title: project.frontmatter.title,
     description: project.frontmatter.description,
     openGraph: {
       title: project.frontmatter.title,

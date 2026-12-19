@@ -1,0 +1,24 @@
+---
+title: "Two-pass LLM routing: cutting enterprise classification cost by 85%"
+date: "2026-12-08"
+stream: "ai"
+summary: "Running a frontier model across a million noisy enterprise records is lazy engineering. A cheap-first pass with confidence escalation cut model spend by 85% while keeping precision high."
+tags: ["llm-evals", "azure-ai-foundry", "microsoft-fabric", "cost-controls", "python"]
+thumbnail: "/images/aitinkerers/DemoTwoAgentsWorking.png"
+thumbnailAlt: "Multi-agent workflow execution screenshot"
+thumbnailMetric: "85% COST CUT"
+syndication:
+  x: "https://x.com/marktornga"
+---
+
+When triaging **1M+ annual construction bids** to surface high-confidence fire-protection opportunities, naive single-model prompting burns budget on obvious negatives.
+
+The pattern that held up in production (Azure AI Foundry + Microsoft Fabric + PySpark):
+
+- **Pass 1 (Cheap filter):** Fast low-cost model classifies every incoming bid with an explicit confidence score and structured schema.
+- **Pass 2 (Strong escalation):** Only ambiguous, low-confidence records escalate to the frontier reasoning model.
+- **Eval discipline:** Track precision and recall per prompt revision against a locked labeled sample rather than eyeballing five outputs.
+
+Result: **~85% reduction in inference spend**, attributing **~$1.5M in won deals on under $5 of model compute**. The same disciplined pattern applies to invoice OCR + GPT extraction (cutting a 40 hr/wk manual workflow down to 4 hours with bounding-box review).
+
+See the full write-up in [Fire Protection Lead Intelligence](/portfolio/fire-protection-lead-intelligence) or the broader architecture on [/stl-ai](/stl-ai).

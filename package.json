@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test:visit": "node --test tests/visit-notifications.test.mjs",
+    "new-note": "node scripts/new-note.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

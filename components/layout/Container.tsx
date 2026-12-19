@@ -15,16 +15,15 @@ export default function Container({
   const sizeClasses = {
     sm: 'max-w-3xl',
     md: 'max-w-5xl',
-    lg: 'max-w-7xl',
+    lg: 'max-w-6xl',
     full: 'max-w-full',
   };
 
   return (
     <div
       className={cn(
-        'container',
+        'w-full mx-auto px-4 sm:px-6 lg:px-8',
         sizeClasses[size],
-        'mx-auto px-4 md:px-6',
         className
       )}
       {...props}

@@ -15,10 +15,10 @@ export default function Badge({
   ...props
 }: BadgeProps) {
   const variantClasses = {
-    default: 'bg-white',
-    primary: 'bg-neo-primary text-white border-neo-primary',
-    secondary: 'bg-neo-secondary text-neo-text border-neo-text',
-    accent: 'bg-neo-accent text-neo-text border-neo-text',
+    default: 'bg-paper-subtle text-ink border-rule',
+    primary: 'bg-ai-950 text-paper border-ai-950',
+    secondary: 'bg-[#F4E6D3] text-[#7A3512] border-[#E0B387]',
+    accent: 'bg-[#E9EFE8] text-deer-800 border-[#B7C7B4]',
   };
 
   return (
