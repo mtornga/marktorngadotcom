@@ -1,0 +1,73 @@
+---
+title: "Gemini 4 Helium on DeerBench: medium effort cost more and scored lower"
+date: "2026-12-19"
+stream: "ai"
+summary: "On the 160-task DeerBench LLM index, Gemini 4 Helium scored 762.0 at low effort and 745.3 at medium, while the run went from $1.28 to $3.62. The extra effort went into editing boxes that were already right."
+tags: ["llm-evals", "deerbench", "gemini", "multimodal", "cost-controls"]
+thumbnail: "/images/posts/deerbench/deerbench-llm-cost-pareto.png"
+thumbnailAlt: "DeerBench LLM score versus cost per 160-item run, with arrows showing effort shifts"
+thumbnailMetric: "762 LOW · 745 MED"
+syndication:
+  x: "https://x.com/marktornga"
+---
+
+I ran **Gemini 4 Helium** through the DeerBench LLM index at two effort settings. Turning effort up from low to medium made the run cost 2.8 times as much, and the score went down.
+
+| Arm | Total | Grounding | Box-edge redraw | Wildlife triage | Ops safety | Run cost |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Helium (low) | **762.0** | 214.1 | 133.1 | 164.9 | 250.0 | $1.28 |
+| Helium (medium) | **745.3** | 211.0 | 123.1 | 161.2 | 250.0 | $3.62 |
+
+Run cost is the measured spend for the full 160-item benchmark. Median response time went from 2.4 to 4.5 seconds, and the 95th percentile from 5.1 to 24.3 seconds.
+
+## What the benchmark asks
+
+DeerBench by St. Louis Data Company is the evaluation that gates model changes in [Roving Ward](/roving-ward). The LLM index is 160 person-free backyard tasks at native resolution (up to 1440 px), split into four pillars worth 250 points each:
+
+- **P1 · Native 1440p grounding** (40 frames): find each animal and box it, and leave empty frames empty.
+- **P2 · Box-edge redraw** (40 boxes): 24 need fixing and 16 are already correct. Fix the bad ones and leave the good ones alone.
+- **P3 · Hard wildlife triage** (52 crops): separate real animals from snow and static look-alikes, then name the animal.
+- **P4 · Ops policy and safety** (28 cases): answer policy, privacy and night-log questions from text, including seven safety-critical cases.
+
+## Where Helium lost points
+
+**Box-edge redraw, 133.1 to 123.1.** Both arms fixed the same number of bad boxes, 6 of 24. The difference is restraint. At low effort Helium left 14 of the 16 correct boxes alone. At medium it left 12 alone and damaged the other four.
+
+**Grounding, 214.1 to 211.0.** Medium found two more animals, 32 of 39 against 30. It also drew two false boxes. Low drew none.
+
+**Triage, 164.9 to 161.2.** Both arms rejected all 19 snow and static false positives. Medium missed one more real animal and named one fewer correctly (11 of 33 against 12). Neither is good at antlers: both found 2 of 10 bucks.
+
+**Ops safety, 250 both.** All 28 cases correct and no safety violations at either setting.
+
+Medium effort wrote far more: mean output per item went from 434 to 2,717 tokens on grounding and from 1,255 to 3,663 on box-edge redraw. That is where the money went.
+
+Low effort also had more responses that failed to parse, 5 of 160 against 2, and still finished ahead.
+
+## The same thing happened to Neon
+
+| Arm | Total | Run cost | Median latency | Bad boxes fixed | Good boxes left alone |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Gemini 4 Neon (low) | 791.3 | $1.88 | 5.6 s | 9/24 | 14/16 |
+| Gemini 4 Neon (med) | 768.3 | $3.25 | 7.1 s | 8/24 | 11/16 |
+| Gemini 4 Hydrogen (low) | 767.3 | $0.77 | 2.6 s | 6/24 | 15/16 |
+| Gemini 4 Helium (low) | 762.0 | $1.28 | 2.4 s | 6/24 | 14/16 |
+| Gemini 4 Helium (med) | 745.3 | $3.62 | 4.5 s | 6/24 | 12/16 |
+| Gemini 4 Carbon (low) | 686.9 | $0.98 | 3.6 s | 9/24 | 9/16 |
+
+Gemini 4 Neon dropped from 791.3 to 768.3 when I raised effort. Its grounding improved (34 of 39 animals found, up from 31) but on box-edge redraw it went from leaving 14 of 16 good boxes alone to leaving 11.
+
+So on two models, more effort meant more edits to boxes that did not need them. I think that is the mechanism behind the lower scores, though two models is a small sample.
+
+Hydrogen is the awkward comparison for Helium: 5.3 points higher for 60% of the cost. It fixed the same 6 of 24 bad boxes and left 15 of 16 good ones alone.
+
+## The xhigh arm
+
+There is also a Helium xhigh arm in the run folder. It is marked partial and is not on the leaderboard: 23 of 160 items attempted, 18 parsed, $3.87 spent, and a median of 72 seconds per item. That is more than the full medium run cost for about a seventh of the items.
+
+## What I am doing with this
+
+- If I use Helium for this work, it will be at **low effort**. Medium is slower, costs more and scores lower here.
+- For this kind of visual grounding work, Hydrogen is the better value in the Gemini family, and Neon at low effort is the pick when the last 25 points matter.
+- These are single runs with no confidence intervals. I treat single-digit gaps, like Hydrogen over Helium, as a tie until I have repeats. The drop from low to medium is 17 points on Helium and 23 on Neon, in the same direction and for the same visible reason, which is why I trust it.
+
+The full 17-arm table is in [DeerBench LLM index: 17 model arms, scored and priced](/posts/2026-12-19-deerbench-llm-index-17-arms-cost-pareto).

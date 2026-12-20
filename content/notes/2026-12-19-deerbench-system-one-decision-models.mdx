@@ -1,0 +1,89 @@
+---
+title: "DeerBench System One: five decision models, and a box-quality task none of them can do"
+date: "2026-12-19"
+stream: "ai"
+summary: "Gemini Decision 2 leads the 526-item DeerBench System One index at 573.6 of 1,000. All five models verify wildlife tracks well. On judging whether a bounding box needs an edit, none beats the detector's own confidence score."
+tags: ["llm-evals", "deerbench", "decision-models", "calibration", "cost-controls"]
+thumbnail: "/images/posts/deerbench/deerbench-s1-leaderboard.png"
+thumbnailAlt: "DeerBench System One leaderboard and per-pillar breakdown for five decision models"
+thumbnailMetric: "573.6 TOP · 5 MODELS"
+syndication:
+  x: "https://x.com/marktornga"
+---
+
+**Gemini Decision 2** leads DeerBench System One at **573.6 of 1,000**. No model reached 60% of the points, and the reason is one pillar: asked whether a bounding box needs an edit, all five score close to chance.
+
+System One is the DeerBench index for decision models: models that return a probability for a yes-or-no question with no generated text. All five ran through the same decisions API, on 526 person-free backyard items in four pillars of 250 points. DeerBench by St. Louis Data Company is the evaluation that gates model changes in [Roving Ward](/roving-ward).
+
+- **P1 · Wildlife and taxonomy** (102 tracks): keep the real wildlife, reject false-positive tracks and small nuisance animals.
+- **P2 · Deer behavior and ears** (98 night-infrared episodes): foraging or alert, head up or down, ears visible or not.
+- **P3 · Pixel box-edge QC** (126 boxes): half need an edit and half do not. Say which, and which edge.
+- **P4 · Pure-JSON telemetry** (200 items, no image): tell a wild animal's path from static noise, and predict whether a deer will enter the garden bed in the next 30 seconds.
+
+| Model | Total | P1 Wildlife | P2 Behavior | P3 Box-edge QC | P4 Telemetry | Cost per 1,000 items | Median latency |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gemini Decision 2 | **573.6** | 233 | 177 | 59 | 105 | $0.25 | 1.13 s |
+| Cloudflare Clef 2 (Apache-2.0) | 519.2 | 221 | 163 | 44 | 91 | $0.33 | 0.37 s |
+| TypeSafe Jev 1.14 | 498.4 | 225 | 157 | 29 | 88 | $0.08 | 0.21 s |
+| Gemini Decision 1 | 489.7 | 223 | 146 | 25 | 97 | $0.26 | 0.63 s |
+| OpenAI GPT-6 Luna Decisions | 419.1 | 207 | 130 | 5 | 77 | $0.15 | 0.40 s |
+
+Scores are skill-adjusted, so guessing lands near zero on a pillar. They also reward calibration: a model that says 0.8 should be right about 80% of the time.
+
+## Track verification is close to solved
+
+Every model rejected all 14 false-positive tracks, and none called one a deer. They kept between 40 and 43 of the 43 wild deer. Keep-or-reject AUC runs from 0.951 to 0.996.
+
+The spread on this pillar is in the detail. Buck identification is weak everywhere: the best model found 8 of 11 bucks and added four false ones.
+
+## Box-edge QC is close to chance
+
+| Model | Box needs-edit AUC | Edge Brier skill |
+| :--- | ---: | ---: |
+| Gemini Decision 2 | 0.594 | -0.45 |
+| Cloudflare Clef 2 (Apache-2.0) | 0.552 | -0.90 |
+| TypeSafe Jev 1.14 | 0.491 | -1.62 |
+| Gemini Decision 1 | 0.512 | -0.63 |
+| OpenAI GPT-6 Luna Decisions | 0.485 | -2.15 |
+| *Baseline: 1 minus detector confidence* | 0.595 | n/a |
+
+An AUC of 0.5 is a coin flip. The best model reaches 0.594. The cheapest possible baseline, one minus the detector's own confidence score, reaches 0.595.
+
+Brier skill compares a model's probabilities with always predicting the base rate. All five are negative on box edges, which means their stated confidence is worse than saying nothing. That is why this pillar pays between 5 and 59 points of 250.
+
+The generative models have trouble with the same job. On the [DeerBench LLM index](/posts/2026-12-19-deerbench-llm-index-17-arms-cost-pareto), no arm fixed more than 9 of 24 boxes that needed an edit.
+
+## Telemetry is level with one-feature baselines
+
+| Model | Hygiene: wild-animal AUC | Bed gate: enters-in-30s AUC |
+| :--- | ---: | ---: |
+| Gemini Decision 2 | 0.768 | 0.666 |
+| Cloudflare Clef 2 (Apache-2.0) | 0.755 | 0.641 |
+| TypeSafe Jev 1.14 | 0.681 | 0.681 |
+| Gemini Decision 1 | 0.708 | 0.677 |
+| OpenAI GPT-6 Luna Decisions | 0.705 | 0.620 |
+| *Best single-feature baseline* | 0.718 (net displacement) | 0.664 (closing speed) |
+
+On path hygiene, two models beat a baseline that looks only at how far the track moved. On the bed gate, the models and a closing-speed baseline are within a few hundredths of each other. For now a threshold on one number does about as well as a model call.
+
+## Behavior
+
+Head-up detection is strong, with AUC from 0.889 to 0.971. State accuracy runs from 69% to 76%. None of the models can find the rarest state, labelled upright: across nine true cases, four models never predicted it and the fifth was right once in three tries.
+
+Both Gemini models also ran this pillar on native video clips in place of still frames. Video lifted Gemini Decision 1 from 145.8 to 156.4. It did nothing for Gemini Decision 2 (176.9 on stills, 174.3 on video).
+
+## Cost and speed
+
+![DeerBench System One: cost-quality frontier, speed-quality frontier and calibration reliability](/images/posts/deerbench/deerbench-s1-cost-speed-calibration.png)
+
+All of this is cheap. The full 526-item run cost between 4 and 17 cents per model.
+
+- **TypeSafe Jev 1.14** is the value pick: third place at 498.4 for $0.08 per 1,000 items and a median of 0.21 seconds.
+- **Gemini Decision 2** is the best and the slowest, with a median of 1.13 seconds and a 95th percentile of 3.95.
+- **Cloudflare Clef 2** is the only open-weight model here (Apache-2.0). It finished second, and it is the most expensive at $0.33 per 1,000 items.
+
+## Caveats
+
+- Single runs, one yard, no confidence intervals. Read small gaps as ties.
+- Every item is person-free by design, so nothing here measures how these models handle people.
+- The baselines are single-feature sanity checks. A model that fails to beat one is a finding about the task as much as about the model.

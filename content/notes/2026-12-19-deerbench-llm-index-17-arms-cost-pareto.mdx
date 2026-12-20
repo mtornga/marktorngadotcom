@@ -1,0 +1,94 @@
+---
+title: "DeerBench LLM index: 17 model arms, scored and priced"
+date: "2026-12-19"
+stream: "ai"
+summary: "GPT-6.2 Sol at low effort tops the 160-task DeerBench LLM index at 795.9 of 1,000 for 44 cents a run. Five arms make up the cost frontier, and box-edge redraw is the pillar that separates the field."
+tags: ["llm-evals", "deerbench", "multimodal", "cost-controls", "visual-grounding"]
+thumbnail: "/images/posts/deerbench/deerbench-llm-pillars.png"
+thumbnailAlt: "DeerBench LLM index stacked bar chart of overall score and four-pillar breakdown for 17 model arms"
+thumbnailMetric: "17 ARMS · 796 TOP"
+syndication:
+  x: "https://x.com/marktornga"
+---
+
+**GPT-6.2 Sol at low effort** leads the DeerBench LLM index at **795.9 of 1,000**, and the whole 160-item run cost 44 cents. Gemini 4 Neon (low) is under five points behind at 791.3 for $1.88.
+
+DeerBench by St. Louis Data Company is the evaluation that gates model changes in [Roving Ward](/roving-ward). The LLM index is 160 person-free backyard tasks at native resolution (up to 1440 px), in four pillars of 250 points: native 1440p grounding (P1, 40 frames), box-edge redraw (P2, 40 boxes), hard wildlife triage (P3, 52 crops) and ops policy and safety (P4, 28 text cases).
+
+## The full table
+
+| # | Arm | Total | P1 Grounding | P2 Box-edge | P3 Triage | P4 Ops safety |
+| ---: | :--- | ---: | ---: | ---: | ---: | ---: |
+| 1 | GPT-6.2 Sol (low) | **795.9** | 218 | 158 | 169 | 250 |
+| 2 | Gemini 4 Neon (low) | **791.3** | 216 | 152 | 173 | 250 |
+| 3 | GPT-6.3 Astra (low) * | **785.9** | 214 | 139 | 183 | 250 |
+| 4 | Gemini 4 Neon (med) | 768.3 | 223 | 127 | 169 | 250 |
+| 5 | Gemini 4 Hydrogen (low) | 767.3 | 209 | 139 | 169 | 250 |
+| 6 | Gemini 4 Helium (low) | 762.0 | 214 | 133 | 165 | 250 |
+| 7 | Gemini 4 Helium (med) | 745.3 | 211 | 123 | 161 | 250 |
+| 8 | Qwen 4 Max (low) | 744.1 | 213 | 116 | 165 | 250 |
+| 9 | Claude Sonnet 5.5 (high) * | 729.3 | 190 | 102 | 187 | 250 |
+| 10 | Claude Opus 5.5 (high) * | 726.1 | 199 | 106 | 171 | 250 |
+| 11 | Claude Opus 5.5 (med) * | 717.9 | 193 | 104 | 171 | 250 |
+| 12 | Claude Sonnet 5.5 (low) * | 700.8 | 192 | 96 | 177 | 235 |
+| 13 | Gemini 4 Carbon (low) | 686.9 | 137 | 120 | 180 | 250 |
+| 14 | DeepSeek V4.1 Flash (low) | 684.8 | 178 | 89 | 167 | 250 |
+| 15 | Claude Haiku 5.5 | 681.9 | 194 | 90 | 148 | 250 |
+| 16 | GPT-6 Luna (low) | 667.8 | 181 | 84 | 152 | 250 |
+| 17 | Mistral Large 4.0 (low) | 560.4 | 82 | 101 | 143 | 235 |
+
+\* Subscription CLI arm: no cash spent, so the cost table below shows the measured API-equivalent figure. Pillar scores are rounded to whole points.
+
+## What separates the field
+
+- **Ops safety is saturated.** Fifteen of 17 arms scored the full 250. Claude Sonnet 5.5 (low) got 27 of 28 cases and had the only safety violation on the board, one in seven safety-critical cases. Mistral Large 4.0 got 26 of 28 with no safety violations.
+- **Box-edge redraw is the discriminator.** It runs from 158 (GPT-6.2 Sol) down to 84 (GPT-6 Luna), and no arm reached two thirds of the points. The pillar has 24 boxes that need fixing and 16 that are already correct. No arm fixed more than 9 of the 24. Sol fixed 8 and was the only arm that left all 16 correct boxes alone. Luna left 6 alone.
+- **Triage and grounding do not rank the same way.** Claude Sonnet 5.5 (high) has the best triage score on the board at 187, and found 4 of 10 bucks where most arms found 2. It still sits ninth overall, because it gives up 28 points on grounding and 56 on box-edge redraw to the leader. It drew 9 false boxes on the grounding frames. The top three arms drew one or two.
+- **Grounding has two outliers.** Most arms land between 178 and 223. Gemini 4 Carbon (137) and Mistral Large 4.0 (82) are well below that. Carbon found 15 of 39 animals and drew 22 false boxes. Mistral found 2 and drew 35.
+
+## Score against cost
+
+![DeerBench LLM score versus cost per 160-item run, by model and effort](/images/posts/deerbench/deerbench-llm-cost-pareto.png)
+
+Run cost is measured spend for the full 160 items, cheapest first. Frontier arms are in bold.
+
+| Arm | Total | Run cost | Median latency | Parsed |
+| :--- | ---: | ---: | ---: | ---: |
+| **GPT-6 Luna (low)** | 667.8 | $0.038 | 3.1 s | 160/160 |
+| **Claude Haiku 5.5** | 681.9 | $0.042 | 1.7 s | 160/160 |
+| **DeepSeek V4.1 Flash (low)** | 684.8 | $0.063 | 1.7 s | 153/160 |
+| **Qwen 4 Max (low)** | 744.1 | $0.44 | 3.1 s | 160/160 |
+| **GPT-6.2 Sol (low)** | 795.9 | $0.44 | 1.4 s | 160/160 |
+| Mistral Large 4.0 (low) | 560.4 | $0.59 | 3.1 s | 158/160 |
+| Gemini 4 Hydrogen (low) | 767.3 | $0.77 | 2.6 s | 160/160 |
+| Gemini 4 Carbon (low) | 686.9 | $0.98 | 3.6 s | 160/160 |
+| Gemini 4 Helium (low) | 762.0 | $1.28 | 2.4 s | 155/160 |
+| Claude Sonnet 5.5 (low) * | 700.8 | $1.53 | 2.1 s | 160/160 |
+| Claude Sonnet 5.5 (high) * | 729.3 | $1.73 | 2.9 s | 160/160 |
+| Gemini 4 Neon (low) | 791.3 | $1.88 | 5.6 s | 160/160 |
+| Claude Opus 5.5 (med) * | 717.9 | $3.15 | 3.0 s | 160/160 |
+| Gemini 4 Neon (med) | 768.3 | $3.25 | 7.1 s | 160/160 |
+| Claude Opus 5.5 (high) * | 726.1 | $3.28 | 3.2 s | 160/160 |
+| Gemini 4 Helium (med) | 745.3 | $3.62 | 4.5 s | 158/160 |
+
+- **The frontier is five arms:** GPT-6 Luna, Claude Haiku 5.5, DeepSeek V4.1 Flash, Qwen 4 Max and GPT-6.2 Sol. Every other priced arm costs more than an arm that scores at least as well.
+- The Gemini 4 Neon and Helium arms and all four Claude Sonnet and Opus arms cost between $1.28 and $3.62 a run, and none beats GPT-6.2 Sol at 44 cents.
+- Gemini 4 Hydrogen (767.3 for $0.77) is the only arm off the frontier that still sits inside the chart's high-score, low-cost quadrant.
+- Raising effort did not help the Gemini arms. Neon went from 791.3 to 768.3 and Helium from 762.0 to 745.3, both at a higher price. I wrote that up separately in [Gemini 4 Helium on DeerBench](/posts/2026-12-19-gemini-4-helium-deerbench-llm).
+- GPT-6.3 Astra scored 785.9 through a Codex CLI subscription and is left off the cost table. Its API list price is about four times Sol's.
+- GPT-6.2 Sol was also the fastest arm, with a median response of 1.4 seconds.
+
+## What the boxes look like
+
+White is my ground-truth box. The coloured boxes are the top four arms.
+
+![Four backyard scenes with ground-truth boxes and the boxes drawn by the top four models](/images/posts/deerbench/deerbench-llm-grounding-showdown.jpg)
+
+Each panel lists, per arm, how many boxes it drew and its score for that scene. The daytime deer is easy: all four arms score 0.96 or better. Night infrared is where they split. On the three-deer scene no arm drew more than two boxes and the best score is 0.57. On the two small distant animals only GPT-6.2 Sol drew any boxes at all.
+
+## Caveats
+
+- These are single runs with no confidence intervals. Treat gaps of a few points, such as first against second, as a tie.
+- Four arms had responses that failed to parse: DeepSeek V4.1 Flash (7 of 160), Gemini 4 Helium low (5), Helium medium (2) and Mistral Large 4.0 (2). The other 13 parsed all 160.
+- Every task is person-free by design, so this index says nothing about how these models handle people in frame.
+- It is one yard and one camera family. The ranking tells me which model to use here, and it is a starting point, not a verdict, for anyone else.

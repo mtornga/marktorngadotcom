@@ -1,0 +1,110 @@
+---
+title: "DeerBench Vision: the tuned local stack scores 905, the best cold-start stack 779"
+date: "2026-12-19"
+stream: "deer-ai"
+summary: "Nine end-to-end vision stacks measured locally on one RTX 3080 across detection, segmentation, depth and false-positive resilience. The live Roving Ward stack scores 904.8 of 1,000, and a laser-surveyed lookup table is worth 112 of those points."
+tags: ["roving-ward", "deerbench", "rf-detr", "megadetector", "depth-estimation", "sam-2"]
+thumbnail: "/images/posts/deerbench/deerbench-vision-stack-pillars.png"
+thumbnailAlt: "DeerBench Vision index stacked bar chart comparing nine end-to-end vision stacks across four pillars"
+thumbnailMetric: "905 / 1,000"
+syndication:
+  x: "https://x.com/marktornga"
+---
+
+The live [Roving Ward](/roving-ward) vision stack scores **904.8 of 1,000** on the DeerBench Vision index. The best stack that needs no training on my yard, built around OWLv2, scores **779.0**. Everything was measured locally on one RTX 3080, with no cloud spend.
+
+DeerBench by St. Louis Data Company scores a whole stack, not one model. The Vision index has four pillars of 250 points:
+
+- **P1 · Local detectors:** 440 sealed 8K frames with no overlap with any training data, scored locally only.
+- **P2 · Segmentation and cutouts:** 12 animals, 8 of them hard night-infrared cases.
+- **P3 · Depth against YardGeo:** 16 physical targets ranged with a laser.
+- **P4 · Cold-start and unseen false positives:** 119 empty held-out frames, 48 hard negatives (branches, grass, woodline) and 24 frames with only the robot mower in them.
+
+| Stack | Total | P1 Detect | P2 Segment | P3 Depth | P4 Unseen FP |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Roving Ward live (RF-DETR-M + SAM 2.1 + YardGeo LUT) | **904.8** | 184 | 227 | 249 | 245 |
+| Roving Ward, no LiDAR (RF-DETR-M + SAM 2.1 + DA3 Metric Large) | **792.8** | 184 | 227 | 137 | 245 |
+| OWLv2 cold-start (OWLv2 + GDINO to SAM2 + DA3-Base) | **779.0** | 139 | 213 | 183 | 244 |
+| Open-vocab zero-shot (GDINO-Tiny + GDINO to SAM2 + DA3-Base) | 629.0 | 112 | 213 | 183 | 121 |
+| YOLO11n off-the-shelf (YOLO11n + GrabCut + DA3-Small) | 595.0 | 99 | 131 | 144 | 222 |
+| MDv6 full-frame (MDv6 Full + GrabCut + MoGe-2) | 565.7 | 121 | 131 | 130 | 184 |
+| MDv6 tiled (MDv6 Tiled + SAM 2.1 + MoGe-2) | 549.7 | 127 | 227 | 130 | 66 |
+| D-FINE transformer (D-FINE-M + SAM 2.1 Auto + DA3-Small) | 449.3 | 86 | 135 | 144 | 85 |
+| RT-DETRv2 COCO (RT-DETRv2-R34 + GrabCut + DepthPro) | 414.9 | 54 | 131 | 100 | 130 |
+
+Pillar scores are rounded to whole points. A stack's P1 and P4 scores both come from its detector.
+
+## Three things the table shows
+
+**The laser survey is worth 112 points.** The top two stacks are identical except for how they estimate range. Swapping the surveyed lookup table for DA3 Metric Large takes the depth pillar from 249 to 137. The best monocular model on this pillar, DA3-Base, scores 183, so even the best case costs 66 points.
+
+**Tiling MegaDetector finds more deer and false-fires far more.** Tiled MDv6 raises night deer recall from 40.6% to 66.2%, and precision falls from 71.8% to 39.8%. On pillar 4 it put boxes on all 48 hard-negative frames and on 74 of the 119 empty ones. Full-frame MDv6 did that on 16 and 22. The pillar 4 score falls from 184 to 66.
+
+**A zero-training stack is a credible starting point.** OWLv2 with SAM 2 and DA3-Base reaches 779.0 without a single labelled frame from this yard. It stayed silent on all 119 empty frames and all 48 hard negatives. The gap to the tuned stack is in detection (night deer recall of 63.4% against 86.7%) and depth.
+
+## Detectors: speed against quality
+
+![DeerBench Vision P1: speed, VRAM and quality Pareto frontier for local detectors](/images/posts/deerbench/deerbench-vision-detector-pareto.png)
+
+This is pillar 1 alone, with mean latency per 7680×2160 frame. The Roving Ward confirm detector is RF-DETR-M trained on my own backyard footage plus public COCO person and bird images, with no overlap with these held-out frames. Every other detector runs its public off-the-shelf weights.
+
+| Detector | P1 score (/250) | Night deer recall | Precision | Latency per 8K frame | Peak VRAM |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Roving Ward confirm detector, tiled | 183.8 | 86.7% | 85.4% | 326 ms | 683 MiB |
+| Roving Ward confirm detector, full frame | 165.9 | 71.8% | 84.9% | 63 ms | 683 MiB |
+| OWLv2-B/16 | 138.7 | 63.4% | 57.6% | 153 ms | 870 MiB |
+| MegaDetector v6, tiled | 126.6 | 66.2% | 39.8% | 98 ms | 348 MiB |
+| MegaDetector v6, full frame | 121.0 | 40.7% | 71.8% | 30 ms | 90 MiB |
+| Grounding DINO tiny | 112.1 | 45.8% | 53.2% | 87 ms | 1,554 MiB |
+| YOLO11n (COCO) | 99.2 | 20.4% | 60.9% | 36 ms | 90 MiB |
+| YOLOv8n (COCO) | 99.1 | 22.4% | 56.6% | 28 ms | 58 MiB |
+| D-FINE-M | 86.2 | 34.0% | 23.2% | 78 ms | 276 MiB |
+| RT-DETR-L | 81.0 | 27.1% | 23.1% | 49 ms | 302 MiB |
+| RT-DETRv2-R34 | 54.2 | 16.8% | 8.3% | 76 ms | 338 MiB |
+
+Four detectors sit on the frontier: YOLOv8n, MegaDetector v6 full-frame, and the two confirm-detector modes. Tiling the confirm detector buys 17.9 points and takes night deer recall from 71.8% to 86.7%, for about five times the latency.
+
+Distance still matters for the tuned detector. Its night deer recall is 84% near the camera and 91% at medium range, then 56% at the tree line and 40% beyond it (4 of 10).
+
+All of this ran beside the live 24/7 stack on the same 10 GB card with no dropped frames.
+
+## Segmentation
+
+| Method | P2 score (/250) | Animals boxed | Mean box IoU | Latency |
+| :--- | ---: | ---: | ---: | ---: |
+| SAM 2.1 Hiera-L, box-seeded | 227.3 | 12/12 | 0.87 | 116 ms |
+| Grounding DINO to SAM 2.1, no seed box | 212.9 | 11/12 | 0.85 | 275 ms |
+| SAM 2.1 Hiera-L, automatic grid | 134.6 | 3/12 | 0.87 | 250 ms |
+| OpenCV GrabCut | 130.5 | 8/12 | 0.72 | 3065 ms |
+
+Give SAM 2.1 a box and it gets all 12 animals. Let it find its own objects on a grid and it gets 3. Grounding DINO as the seed recovers almost all of that without a trained detector, at more than twice the latency. GrabCut takes three seconds a frame and is the weakest on the board.
+
+## Depth against the laser survey
+
+![DeerBench Vision P3: monocular depth models against the YardGeo laser-surveyed lookup table](/images/posts/deerbench/deerbench-vision-depth-vs-yardgeo.png)
+
+Sixteen physical targets, each ranged with a laser, on a person-free 7680×2160 survey panorama.
+
+| Range source | Median range error vs laser | Targets within 10% | P3 score (/250) |
+| :--- | ---: | ---: | ---: |
+| YardGeo LiDAR lookup table | 0.09% | 16/16 | 249.2 |
+| DA3-Base | 12.90% | 7/16 | 183.0 |
+| DA3-Small | 21.81% | 3/16 | 143.6 |
+| MoGe-2 ViT-L | 23.67% | 1/16 | 129.9 |
+| DA3 Metric Large | 25.34% | 0/16 | 137.1 |
+| Depth Anything V2 Metric Outdoor Base | 26.72% | 3/16 | 127.6 |
+| Depth Pro | 44.18% | 0/16 | 100.0 |
+
+The right-hand panel of the chart splits each model's error against the lookup table by distance band. DA3-Base is the only monocular model that stays near 11 to 13% in the medium band and at the tree line, and even it is off by about 28% inside 25 feet.
+
+Three of the metric models are mostly off by a constant. With one fitted scale factor, DA3 Metric Large drops from 25.3% to 8.1%, Depth Pro from 44.2% to 8.7% and Depth Anything V2 from 26.7% to 10.4%. Fitting that factor still takes laser targets.
+
+For a deterrent that has to decide whether a deer is in the garden bed or ten feet outside it, 13% is a lot. The lookup table is built from surveyed geometry, so it should win. The useful number is how far the monocular models are from it: the closest is more than a hundred times worse.
+
+## Caveats
+
+- One yard, one camera, one GPU. The stack ranking is evidence for this install.
+- The live stack was tuned on this yard and the off-the-shelf stacks were not. That is the comparison I wanted, and it is why the cold-start pillar exists, but the 905 is a home-field number.
+- Daytime is weak for every detector. The best daytime recall on pillar 1 is 16.4% (57 of 348 boxes), and 314 of those boxes are animals other than deer.
+- Pillar 2 is 12 animals and pillar 3 is 16 targets. Those pillars rank methods clearly but the samples are small.
+- No confidence intervals are shown. Small gaps between neighbouring rows should be read as ties.

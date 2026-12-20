@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { ComponentProps } from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
@@ -150,7 +151,16 @@ export default async function PostDetailPage({ params }: PostDetailProps) {
             <div className="prose mt-6 max-w-none">
               <MDXRemote
                 source={content}
-                components={{ Figure, HoverPhoto }}
+                components={{
+                  Figure,
+                  HoverPhoto,
+                  // Wide data tables scroll sideways on small screens instead of spilling out of the card.
+                  table: (props: ComponentProps<'table'>) => (
+                    <div className="overflow-x-auto">
+                      <table {...props} />
+                    </div>
+                  ),
+                }}
                 options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
               />
             </div>
