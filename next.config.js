@@ -21,10 +21,20 @@ const nextConfig = {
         destination: '/portfolio/skytimelapse',
         permanent: true,
       },
-      // Promote DeerAI portfolio page to canonical /deer-ai authority hub
+      // Roving Ward (formerly DeerAI) lives at the canonical /roving-ward hub
       {
         source: '/portfolio/deeraitrackingresponse',
-        destination: '/deer-ai',
+        destination: '/roving-ward',
+        permanent: true,
+      },
+      {
+        source: '/deer-ai',
+        destination: '/roving-ward',
+        permanent: true,
+      },
+      {
+        source: '/deer-ai.md',
+        destination: '/roving-ward.md',
         permanent: true,
       },
       // Canonical aliases from early route names to /county and /posts
@@ -48,7 +58,7 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: '/index.md', destination: '/api/md/index' },
-      { source: '/deer-ai.md', destination: '/api/md/deer-ai' },
+      { source: '/roving-ward.md', destination: '/api/md/roving-ward' },
       { source: '/county.md', destination: '/api/md/county' },
       { source: '/civic.md', destination: '/api/md/county' },
       { source: '/stl-ai.md', destination: '/api/md/stl-ai' },

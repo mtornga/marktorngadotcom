@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     'Presidential SI Challenge mentor St. Louis',
     'Missouri AI engineering',
     'Civic Data Commons',
-    'DeerAI',
+    'Roving Ward',
     'St. Louis Data Company',
   ],
   authors: [{ name: siteIdentity.name, url: SITE_URL }],
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${SITE_URL}/api/og?stream=ai&title=${encodeURIComponent(
-          'Mark Tornga — AI Engineering, Civic Data & DeerAI'
+          'Mark Tornga — AI Engineering, Civic Data & Roving Ward'
         )}`,
         width: 1200,
         height: 630,
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     description: siteIdentity.declarativeStatement,
     images: [
       `${SITE_URL}/api/og?stream=ai&title=${encodeURIComponent(
-        'Mark Tornga — AI Engineering, Civic Data & DeerAI'
+        'Mark Tornga — AI Engineering, Civic Data & Roving Ward'
       )}`,
     ],
   },

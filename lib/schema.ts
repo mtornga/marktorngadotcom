@@ -62,21 +62,23 @@ export function buildRootGraphSchema() {
   };
 }
 
-export function buildDeerAiSchema() {
+export function buildRovingWardSchema() {
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'TechArticle',
-        '@id': `${SITE_URL}/deer-ai#article`,
+        '@id': `${SITE_URL}/roving-ward#article`,
         headline:
-          'DeerAI (DeerVision): 24/7 Local AI Deer Deterrent Camera System & 3-Tier Architecture',
+          'Roving Ward: 24/7 Local AI Deer Deterrent Camera System & 3-Tier Architecture',
+        alternativeHeadline: 'Roving Ward, formerly DeerAI / DeerVision',
         description:
           'Production local wildlife deterrence architecture running Frigate 0.18.1-tensorrt with Apache-2.0 D-FINE-M (ONNX), torch-free TensorRT FP16 RF-DETR Medium, SQLite Path DB, SpeciesVerifier v3, and automated Rachio + Neomow X2 SE + speaker deterrence.',
-        url: `${SITE_URL}/deer-ai`,
+        url: `${SITE_URL}/roving-ward`,
         author: { '@id': `${SITE_URL}/#person` },
         publisher: { '@id': `${SITE_URL}/#person` },
         keywords: [
+          'Roving Ward',
           'AI deer deterrent camera system',
           'Frigate NVR deer deterrent',
           'TensorRT FP16',
@@ -88,7 +90,7 @@ export function buildDeerAiSchema() {
           'DeerBench',
           'autonomous wildlife deterrent',
         ],
-        mainEntityOfPage: `${SITE_URL}/deer-ai`,
+        mainEntityOfPage: `${SITE_URL}/roving-ward`,
       },
       {
         '@type': 'SoftwareSourceCode',

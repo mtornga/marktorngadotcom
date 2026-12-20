@@ -48,7 +48,7 @@ export function buildHomeMarkdown(): string {
     '',
     `- [St. Louis AI Engineering](${SITE_URL}/stl-ai) ([Markdown](${SITE_URL}/stl-ai.md))`,
     `- [St. Louis County Data / Civic Data Commons](${SITE_URL}/county) ([Markdown](${SITE_URL}/county.md))`,
-    `- [DeerAI Deterrence System](${SITE_URL}/deer-ai) ([Markdown](${SITE_URL}/deer-ai.md))`,
+    `- [Roving Ward Deterrence System](${SITE_URL}/roving-ward) ([Markdown](${SITE_URL}/roving-ward.md))`,
     `- [About Mark Tornga & AI Stack](${SITE_URL}/about) ([Markdown](${SITE_URL}/about.md))`,
     '',
     `## Enterprise Track Record (12 Organizations)`,
@@ -61,32 +61,37 @@ export function buildHomeMarkdown(): string {
     '',
     ...notes.map(
       (n) =>
-        `- [${n.frontmatter.title}](${SITE_URL}/posts/${n.slug}) (${n.frontmatter.date}, workstream: ${n.frontmatter.stream}) — ${n.frontmatter.summary}`
+        `- [${n.frontmatter.title}](${SITE_URL}/posts/${n.slug}) (${n.frontmatter.date}, workstream: ${streamLabel(n.frontmatter.stream)}) — ${n.frontmatter.summary}`
     ),
   ];
 
   return lines.join('\n');
 }
 
-export function buildDeerAiMarkdown(): string {
+/** Public name for a workstream key; the 'deer-ai' key predates the Roving Ward name. */
+function streamLabel(stream: string): string {
+  return stream === 'deer-ai' ? 'roving-ward' : stream;
+}
+
+export function buildRovingWardMarkdown(): string {
   const deerNotes = getAllNotes().filter((n) => n.frontmatter.stream === 'deer-ai');
   return [
-    `# DeerAI (DeerVision): 24/7 Local AI Deer Deterrent Camera System`,
+    `# Roving Ward: 24/7 Local AI Deer Deterrent Camera System`,
     '',
-    `Canonical URL: ${SITE_URL}/deer-ai`,
+    `Canonical URL: ${SITE_URL}/roving-ward`,
     `Author: ${siteIdentity.name} (${siteIdentity.location})`,
     `Repository: https://github.com/mtornga/DeerAITrackingResponse`,
     `YouTube: ${socialProfiles.youtube.url}`,
     '',
     `## Summary Verdict`,
     '',
-    `DeerAI (DeerVision) is a production, local-first computer vision deer deterrent camera system built by Mark Tornga in St. Louis, Missouri. Unlike PIR motion sprinklers that trigger on wind and spray people or cellular trail cameras that only send delayed alerts, it runs a three-tier detection pipeline on an RTX 3080: Frigate 0.18.1-tensorrt with Apache-2.0 D-FINE-M (ONNX), a torch-free TensorRT 11.5 FP16 RF-DETR Medium confirm detector on native 8K (7680x2160) streams, and SpeciesVerifier v3 into a durable SQLite Path DB—triggering person-safe layered deterrence via a Rachio valve, Neomow X2 SE robotic mower, and speaker roar ladder.`,
+    `Roving Ward (formerly DeerAI / DeerVision) is a production, local-first computer vision deer deterrent camera system built by Mark Tornga in St. Louis, Missouri. It is one of Mark's projects and a St. Louis Data Company product. Unlike PIR motion sprinklers that trigger on wind and spray people or cellular trail cameras that only send delayed alerts, it runs a three-tier detection pipeline on an RTX 3080: Frigate 0.18.1-tensorrt with Apache-2.0 D-FINE-M (ONNX), a torch-free TensorRT 11.5 FP16 RF-DETR Medium confirm detector on native 8K (7680x2160) streams, and SpeciesVerifier v3 into a durable SQLite Path DB—triggering person-safe layered deterrence via a Rachio valve, Neomow X2 SE robotic mower, and speaker roar ladder.`,
     '',
     `## Comparison: 3-Tier Local CV vs. PIR Sprinklers vs. Cellular Trail Cameras`,
     '',
     `| System | Detection Stack | False Triggers | Habituation | Person Safety | Monthly Cloud Fees |`,
     `| :--- | :--- | :--- | :--- | :--- | :--- |`,
-    `| DeerAI / DeerVision | Frigate + D-FINE-M (ONNX) -> TensorRT FP16 RF-DETR -> SpeciesVerifier v3 | Very low | Low (layered actuators) | Whole-frame 300 s hold & abort | $0/mo (local RTX 3080) |`,
+    `| Roving Ward | Frigate + D-FINE-M (ONNX) -> TensorRT FP16 RF-DETR -> SpeciesVerifier v3 | Very low | Low (layered actuators) | Whole-frame 300 s hold & abort | $0/mo (local RTX 3080) |`,
     `| PIR Motion Sprinkler | Heat/motion blob | High (wind, pets, shadows) | High (fixed arc) | Sprays people unconditionally | $0/mo |`,
     `| Cellular AI Trail Cam | Delayed cloud tagging | Moderate | None (no active deterrence) | N/A | $10-$25/mo per camera |`,
     '',
@@ -107,14 +112,14 @@ export function buildDeerAiMarkdown(): string {
     '',
     `## Evaluation & Operator CLI`,
     '',
-    '- Model promotions gated by **DeerBench Vision v1** and Cost-Quality Pareto LLM evaluations.',
+    '- Model promotions gated by **DeerBench Vision v1** (DeerBench by St. Louis Data Company) and Cost-Quality Pareto LLM evaluations.',
     '',
     '```bash',
     'deervision status && deervision deter --profile layered --dry-run',
     'deervision digest && deervision gallery && deervision mobile',
     '```',
     '',
-    `## Related DeerAI Posts`,
+    `## Related Roving Ward Posts`,
     '',
     ...(deerNotes.length > 0
       ? deerNotes.map(
@@ -251,13 +256,13 @@ export function buildLlmsTxt(): string {
     `- [Homepage](${SITE_URL}/) ([.md](${SITE_URL}/index.md)): Technical Broadsheet overview, workstreams, and latest posts.`,
     `- [St. Louis AI Engineering](${SITE_URL}/stl-ai) ([.md](${SITE_URL}/stl-ai.md)): Regional AI authority, enterprise production receipts, speaking, and selective advisory.`,
     `- [St. Louis County Data](${SITE_URL}/county) ([.md](${SITE_URL}/county.md)): Local government records, HOA indentures, and Civic Data Commons datasets.`,
-    `- [DeerAI Deterrence System](${SITE_URL}/deer-ai) ([.md](${SITE_URL}/deer-ai.md)): 24/7 local AI deer deterrent camera system (Frigate NVR, D-FINE-M, TensorRT FP16 RF-DETR, SQLite Path DB, Rachio + Neomow X2 SE, DeerBench).`,
+    `- [Roving Ward Deterrence System](${SITE_URL}/roving-ward) ([.md](${SITE_URL}/roving-ward.md)): 24/7 local AI deer deterrent camera system (Frigate NVR, D-FINE-M, TensorRT FP16 RF-DETR, SQLite Path DB, Rachio + Neomow X2 SE, DeerBench).`,
     `- [About Mark Tornga](${SITE_URL}/about) ([.md](${SITE_URL}/about.md)): Biography, Where I Sit in the AI Stack, enterprise background, and talks.`,
     '',
     `## Recent Posts (/posts)`,
     ...notes.map(
       (n) =>
-        `- [${n.frontmatter.title}](${SITE_URL}/posts/${n.slug}) ([.md](${SITE_URL}/posts/${n.slug}.md)) — [${n.frontmatter.stream}, ${n.frontmatter.date}] ${n.frontmatter.summary}`
+        `- [${n.frontmatter.title}](${SITE_URL}/posts/${n.slug}) ([.md](${SITE_URL}/posts/${n.slug}.md)) — [${streamLabel(n.frontmatter.stream)}, ${n.frontmatter.date}] ${n.frontmatter.summary}`
     ),
     '',
     `## Long-Form Writing (/blog)`,
@@ -285,7 +290,7 @@ export function buildLlmsTxt(): string {
     `- ${siteIdentity.llc.name}: ${siteIdentity.llc.url}`,
     `- RSS Feed (All): ${SITE_URL}/rss.xml`,
     `- RSS Feed (County): ${SITE_URL}/rss.xml?stream=county`,
-    `- RSS Feed (DeerAI): ${SITE_URL}/rss.xml?stream=deer-ai`,
+    `- RSS Feed (Roving Ward): ${SITE_URL}/rss.xml?stream=roving-ward`,
     `- Full Text Corpus: ${SITE_URL}/llms-full.txt`,
   ].join('\n');
 }
@@ -299,7 +304,7 @@ export function buildLlmsFullTxt(): string {
     '\n---\n',
     buildStlAiMarkdown(),
     '\n---\n',
-    buildDeerAiMarkdown(),
+    buildRovingWardMarkdown(),
     '\n---\n',
     buildCountyMarkdown(),
     '\n---\n',
@@ -308,7 +313,7 @@ export function buildLlmsFullTxt(): string {
 
   for (const note of notes) {
     sections.push(
-      `\n---\n\n# ${note.frontmatter.title}\n\nURL: ${SITE_URL}/posts/${note.slug}\nDate: ${note.frontmatter.date}\nWorkstream: ${note.frontmatter.stream}\n\n${note.content.trim()}`
+      `\n---\n\n# ${note.frontmatter.title}\n\nURL: ${SITE_URL}/posts/${note.slug}\nDate: ${note.frontmatter.date}\nWorkstream: ${streamLabel(note.frontmatter.stream)}\n\n${note.content.trim()}`
     );
   }
 
@@ -329,8 +334,9 @@ export function resolvePageMarkdown(slugParts: string[]): string | null {
       case 'index':
       case 'home':
         return buildHomeMarkdown();
+      case 'roving-ward':
       case 'deer-ai':
-        return buildDeerAiMarkdown();
+        return buildRovingWardMarkdown();
       case 'county':
       case 'civic':
         return buildCountyMarkdown();
@@ -353,7 +359,7 @@ export function resolvePageMarkdown(slugParts: string[]): string | null {
         '',
         `Canonical URL: ${SITE_URL}/posts/${note.slug}`,
         `Date: ${note.frontmatter.date}`,
-        `Workstream: ${note.frontmatter.stream}`,
+        `Workstream: ${streamLabel(note.frontmatter.stream)}`,
         note.frontmatter.tags?.length ? `Tags: ${note.frontmatter.tags.join(', ')}` : '',
         '',
         `> ${note.frontmatter.summary}`,
@@ -382,7 +388,7 @@ export function resolvePageMarkdown(slugParts: string[]): string | null {
 
     if (section === 'portfolio') {
       if (slug === 'deeraitrackingresponse') {
-        return buildDeerAiMarkdown();
+        return buildRovingWardMarkdown();
       }
       const project = getProjectBySlug(slug);
       if (!project) return null;

@@ -193,8 +193,8 @@ export const aiStackLayers: StackLayer[] = [
     summary:
       'Running a 24/7 three-tier local wildlife deterrence pipeline (Frigate + D-FINE-M, TensorRT RF-DETR Medium, SpeciesVerifier v3, Rachio + Neomow deterrence) alongside turning opaque St. Louis County records and HOA indentures into queryable public data.',
     keywords: ['Frigate NVR', 'TensorRT FP16', 'RF-DETR', 'D-FINE', 'SQLite', 'County Data'],
-    proofHref: '/deer-ai',
-    proofLabel: 'DeerAI & County Hubs',
+    proofHref: '/roving-ward',
+    proofLabel: 'Roving Ward & County Hubs',
   },
 ];
 
@@ -209,7 +209,7 @@ export const pillarHubs = [
       'Production AI architecture, document processing, evaluation loops, and enterprise data estates built for St. Louis organizations—not wrapper chatbots.',
     highlights: ['12-enterprise track record', 'OCR + two-pass LLM evals', 'Selective advisory'],
     thumbnail: '/images/aitinkerers/MarkPresentsAgentMail1Cropped.jpeg',
-    thumbnailAlt: 'Mark Tornga presenting DeerAI and MCP Agent Mail live at AI Tinkerers St. Louis',
+    thumbnailAlt: 'Mark Tornga presenting Roving Ward (then DeerAI) and MCP Agent Mail live at AI Tinkerers St. Louis',
     thumbnailMetric: '12 ENTERPRISES · STL',
   },
   {
@@ -229,8 +229,8 @@ export const pillarHubs = [
   {
     code: '03',
     stream: 'deer' as const,
-    title: 'DeerAI Deterrence System',
-    href: '/deer-ai',
+    title: 'Roving Ward Deterrence System',
+    href: '/roving-ward',
     kicker: '24/7 Edge Computer Vision & Autonomous Deterrence',
     description:
       'Three-tier local wildlife pipeline running Frigate + D-FINE-M (ONNX), torch-free TensorRT FP16 RF-DETR Medium, SQLite Path DB, SpeciesVerifier v3, and automated Rachio + Neomow deterrence on an RTX 3080.',
@@ -286,7 +286,7 @@ export const schoolsMentorship = {
     {
       title: 'Educator Guidance & Classroom Demos',
       detail:
-        'Bringing real production builds into the room—from DeerAI wildlife computer vision to zero-install interactive LLM learning games that teach how models actually work beyond chat.',
+        'Bringing real production builds into the room—from Roving Ward wildlife computer vision to zero-install interactive LLM learning games that teach how models actually work beyond chat.',
     },
     {
       title: 'Industry Perspective on Messy Real-World Data',

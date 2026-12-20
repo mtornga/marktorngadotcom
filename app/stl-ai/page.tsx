@@ -273,8 +273,8 @@ export default function StlAiPage() {
               <Link href="/portfolio/llm-learning-games" className="neo-button-secondary">
                 See Interactive LLM Learning Games &rarr;
               </Link>
-              <Link href="/deer-ai" className="neo-button-secondary">
-                See DeerAI Hardware Demo &rarr;
+              <Link href="/roving-ward" className="neo-button-secondary">
+                See Roving Ward Hardware Demo &rarr;
               </Link>
             </div>
           </div>

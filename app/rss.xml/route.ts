@@ -13,7 +13,10 @@ function escapeXml(raw: string): string {
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
-  const streamFilter = searchParams.get('stream');
+  // 'roving-ward' is the public name of the 'deer-ai' workstream key.
+  const requestedStream = searchParams.get('stream');
+  const streamFilter = requestedStream === 'roving-ward' ? 'deer-ai' : requestedStream;
+  const publicStream = streamFilter === 'deer-ai' ? 'roving-ward' : streamFilter;
 
   const allItems = getUnifiedFeed();
   const items = streamFilter
@@ -29,17 +32,17 @@ export async function GET(request: NextRequest) {
     : allItems;
 
   const feedTitle = streamFilter
-    ? `Mark Tornga — ${streamFilter.toUpperCase()} Stream`
+    ? `Mark Tornga — ${(publicStream ?? '').replace('-', ' ').toUpperCase()} Stream`
     : 'Mark Tornga — Dispatches & Writing';
   const selfHref = streamFilter
-    ? `${SITE_URL}/rss.xml?stream=${encodeURIComponent(streamFilter)}`
+    ? `${SITE_URL}/rss.xml?stream=${encodeURIComponent(publicStream ?? '')}`
     : `${SITE_URL}/rss.xml`;
 
   const rssItems = items
     .map((item) => {
       const pubDate = new Date(item.date || Date.now()).toUTCString();
       const link = `${SITE_URL}${item.href}`;
-      const categories = [item.stream, ...item.tags]
+      const categories = [item.stream === 'deer-ai' ? 'roving-ward' : item.stream, ...item.tags]
         .map((c) => `<category>${escapeXml(c)}</category>`)
         .join('');
       return `    <item>

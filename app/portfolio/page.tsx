@@ -34,9 +34,9 @@ export default function PortfolioPage() {
             </h1>
             <p className="mt-2 max-w-3xl text-base text-ink-muted">
               Enterprise AI systems, computer vision hardware rigs, and historical maker
-              projects. For the canonical DeerAI specification see{' '}
-              <Link href="/deer-ai" className="neo-link">
-                /deer-ai
+              projects. For the canonical Roving Ward specification see{' '}
+              <Link href="/roving-ward" className="neo-link">
+                /roving-ward
               </Link>
               ; for regional AI capabilities see{' '}
               <Link href="/stl-ai" className="neo-link">

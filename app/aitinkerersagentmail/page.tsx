@@ -109,7 +109,7 @@ export default function AITinkerersAgentMailPage() {
           </h2>
           <div className="grid md:grid-cols-2 gap-8">
             <div>
-              <h3 className="font-bold text-xl mb-4">DeerAI Tracking Response</h3>
+              <h3 className="font-bold text-xl mb-4">Roving Ward (then DeerAI Tracking Response)</h3>
               <p className="text-neo-text/80 mb-4">
                 A computer vision system that detects, tracks, and deters deer using:
               </p>
@@ -259,7 +259,7 @@ export default function AITinkerersAgentMailPage() {
         {/* Deer Project Images */}
         <section className="mb-12">
           <h3 className="font-heading font-bold text-2xl mb-6 text-neo-primary">
-            DeerAI Agent Screenshots
+            Roving Ward Agent Screenshots
           </h3>
           <div className="grid md:grid-cols-2 gap-6">
             <div>
@@ -373,10 +373,10 @@ export default function AITinkerersAgentMailPage() {
               MCP Agent Mail
             </Button>
             <Button
-              href="/portfolio/deeraitrackingresponse"
+              href="/roving-ward"
               variant="secondary"
             >
-              DeerAI Project
+              Roving Ward Project
             </Button>
             <Button
               href="https://github.com/mtornga"

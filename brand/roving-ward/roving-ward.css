@@ -1,0 +1,27 @@
+/* Roving Ward 1.1 | sRGB. Scope these variables to your site as needed. */
+:root {
+  --rw-bookcloth-green: #203E35;
+  --rw-deep-evergreen: #122921;
+  --rw-blackened-iron: #292C2B;
+  --rw-aged-brass: #C5A260;
+  --rw-antler-ivory: #EBE2C9;
+  --rw-limestone: #DFD0B3;
+
+  --rw-surface: var(--rw-antler-ivory);
+  --rw-text: var(--rw-blackened-iron);
+  --rw-heading: var(--rw-deep-evergreen);
+  --rw-accent: var(--rw-bookcloth-green);
+
+  /* Suggested text styles. Use the supplied artwork for the wordmark. */
+  --rw-serif: Georgia, "Times New Roman", serif;
+  --rw-sans: Arial, Helvetica, sans-serif;
+  --rw-body-size: 1rem;
+  --rw-body-leading: 1.5;
+  --rw-heading-leading: 1.15;
+}
+.rw-dark {
+  --rw-surface: var(--rw-deep-evergreen);
+  --rw-text: var(--rw-antler-ivory);
+  --rw-heading: var(--rw-antler-ivory);
+  --rw-accent: var(--rw-aged-brass);
+}

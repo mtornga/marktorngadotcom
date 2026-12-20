@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const MARKDOWN_PATHS = new Set(['/', '/deer-ai', '/county', '/civic', '/stl-ai', '/about']);
+const MARKDOWN_PATHS = new Set(['/', '/roving-ward', '/county', '/civic', '/stl-ai', '/about']);
 
 function wantsMarkdown(acceptHeader: string | null): boolean {
   if (!acceptHeader) return false;
@@ -42,7 +42,7 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     '/',
-    '/deer-ai',
+    '/roving-ward',
     '/county',
     '/civic',
     '/stl-ai',
