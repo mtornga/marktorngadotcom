@@ -62,23 +62,23 @@ export function buildRootGraphSchema() {
   };
 }
 
-export function buildRovingWardSchema() {
+export function buildMawkinSchema() {
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'TechArticle',
-        '@id': `${SITE_URL}/roving-ward#article`,
+        '@id': `${SITE_URL}/mawkin#article`,
         headline:
-          'Roving Ward: 24/7 Local AI Deer Deterrent Camera System & 3-Tier Architecture',
-        alternativeHeadline: 'Roving Ward, formerly DeerAI / DeerVision',
+          'Mawkin: 24/7 Local AI Deer Deterrent Camera System & 3-Tier Architecture',
+        alternativeHeadline: 'Mawkin, formerly DeerAI / DeerVision',
         description:
           'Production local wildlife deterrence architecture running Frigate 0.18.1-tensorrt with Apache-2.0 D-FINE-M (ONNX), torch-free TensorRT FP16 RF-DETR Medium, SQLite Path DB, SpeciesVerifier v3, and automated Rachio + Neomow X2 SE + speaker deterrence.',
-        url: `${SITE_URL}/roving-ward`,
+        url: `${SITE_URL}/mawkin`,
         author: { '@id': `${SITE_URL}/#person` },
         publisher: { '@id': `${SITE_URL}/#person` },
         keywords: [
-          'Roving Ward',
+          'Mawkin',
           'AI deer deterrent camera system',
           'Frigate NVR deer deterrent',
           'TensorRT FP16',
@@ -89,8 +89,9 @@ export function buildRovingWardSchema() {
           'Rachio deer sprinkler automation',
           'DeerBench',
           'autonomous wildlife deterrent',
+          'autonomous scarecrow',
         ],
-        mainEntityOfPage: `${SITE_URL}/roving-ward`,
+        mainEntityOfPage: `${SITE_URL}/mawkin`,
       },
       {
         '@type': 'SoftwareSourceCode',

@@ -24,8 +24,8 @@ export default function NotFound() {
               <Link href="/posts" className="neo-button-secondary">
                 Posts
               </Link>
-              <Link href="/roving-ward" className="neo-button-secondary">
-                Roving Ward
+              <Link href="/mawkin" className="neo-button-secondary">
+                Mawkin
               </Link>
               <Link href="/county" className="neo-button-secondary">
                 County

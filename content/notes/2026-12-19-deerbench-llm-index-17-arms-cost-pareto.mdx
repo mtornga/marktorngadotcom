@@ -13,7 +13,7 @@ syndication:
 
 **GPT-6.2 Sol at low effort** leads the DeerBench LLM index at **795.9 of 1,000**, and the whole 160-item run cost 44 cents. Gemini 4 Neon (low) is under five points behind at 791.3 for $1.88.
 
-DeerBench by St. Louis Data Company is the evaluation that gates model changes in [Roving Ward](/roving-ward). The LLM index is 160 person-free backyard tasks at native resolution (up to 1440 px), in four pillars of 250 points: native 1440p grounding (P1, 40 frames), box-edge redraw (P2, 40 boxes), hard wildlife triage (P3, 52 crops) and ops policy and safety (P4, 28 text cases).
+DeerBench by St. Louis Data Company is the evaluation that gates model changes in [Mawkin](/mawkin). The LLM index is 160 person-free backyard tasks at native resolution (up to 1440 px), in four pillars of 250 points: native 1440p grounding (P1, 40 frames), box-edge redraw (P2, 40 boxes), hard wildlife triage (P3, 52 crops) and ops policy and safety (P4, 28 text cases).
 
 ## The full table
 
@@ -37,7 +37,7 @@ DeerBench by St. Louis Data Company is the evaluation that gates model changes i
 | 16 | GPT-6 Luna (low) | 667.8 | 181 | 84 | 152 | 250 |
 | 17 | Mistral Large 4.0 (low) | 560.4 | 82 | 101 | 143 | 235 |
 
-\* Subscription CLI arm: no cash spent, so the cost table below shows the measured API-equivalent figure. Pillar scores are rounded to whole points.
+\* Subscription CLI arm. The Claude arms cost no cash, so the cost table below shows their measured API-equivalent figure. Astra is covered in the notes under that table. Pillar scores are rounded to whole points.
 
 ## What separates the field
 
@@ -75,7 +75,7 @@ Run cost is measured spend for the full 160 items, cheapest first. Frontier arms
 - The Gemini 4 Neon and Helium arms and all four Claude Sonnet and Opus arms cost between $1.28 and $3.62 a run, and none beats GPT-6.2 Sol at 44 cents.
 - Gemini 4 Hydrogen (767.3 for $0.77) is the only arm off the frontier that still sits inside the chart's high-score, low-cost quadrant.
 - Raising effort did not help the Gemini arms. Neon went from 791.3 to 768.3 and Helium from 762.0 to 745.3, both at a higher price. I wrote that up separately in [Gemini 4 Helium on DeerBench](/posts/2026-12-19-gemini-4-helium-deerbench-llm).
-- GPT-6.3 Astra scored 785.9 through a Codex CLI subscription and is left off the cost table. Its API list price is about four times Sol's.
+- GPT-6.3 Astra scored 785.9 mostly through a Codex CLI subscription and is left off the cost table. The subscription's five-hour quota ran out during the run, so 21 of the 160 items, all text-only ops questions, went through OpenRouter for 13 cents. Its API list price is about four times Sol's.
 - GPT-6.2 Sol was also the fastest arm, with a median response of 1.4 seconds.
 
 ## What the boxes look like
@@ -90,5 +90,6 @@ Each panel lists, per arm, how many boxes it drew and its score for that scene. 
 
 - These are single runs with no confidence intervals. Treat gaps of a few points, such as first against second, as a tie.
 - Four arms had responses that failed to parse: DeepSeek V4.1 Flash (7 of 160), Gemini 4 Helium low (5), Helium medium (2) and Mistral Large 4.0 (2). The other 13 parsed all 160.
+- Claude Haiku 5.5 is listed without an effort level because its requests carried no thinking setting. Every other arm ran at the effort shown.
 - Every task is person-free by design, so this index says nothing about how these models handle people in frame.
 - It is one yard and one camera family. The ranking tells me which model to use here, and it is a starting point, not a verdict, for anyone else.

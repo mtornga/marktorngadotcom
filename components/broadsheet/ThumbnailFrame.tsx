@@ -29,7 +29,7 @@ const SPECIMEN_CONFIG = {
   },
   deer: {
     bgClass: 'optical-kelp-fluted',
-    code: '03 · ROVING WARD CV',
+    code: '03 · MAWKIN CV',
   },
 } as const;
 

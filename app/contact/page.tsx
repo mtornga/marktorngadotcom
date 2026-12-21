@@ -7,7 +7,7 @@ import { SITE_URL, siteIdentity, socialProfiles } from '@/lib/site-data';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Reach Mark Tornga in St. Louis, Missouri regarding regional AI/SI advisory, St. Louis County K–12 Presidential SI Challenge mentorship, technical speaking, local government data, or Roving Ward.',
+    'Reach Mark Tornga in St. Louis, Missouri regarding regional AI/SI advisory, St. Louis County K–12 Presidential SI Challenge mentorship, technical speaking, local government data, or Mawkin.',
   alternates: {
     canonical: `${SITE_URL}/contact`,
   },
@@ -36,7 +36,7 @@ export default function ContactPage() {
               —not job-hunting, and not running an SMB chatbot agency. I do take selective
               conversations on St. Louis AI architecture reviews, St. Louis County K–12
               Presidential SI Challenge mentorship, technical speaking, messy document/data
-              challenges, Roving Ward hardware, and St. Louis County data tips.
+              challenges, Mawkin hardware, and St. Louis County data tips.
             </p>
           </div>
         </header>

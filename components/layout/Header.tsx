@@ -10,7 +10,7 @@ const navigation = [
   { name: 'Posts', href: '/posts' },
   { name: 'STL AI', href: '/stl-ai' },
   { name: 'County', href: '/county' },
-  { name: 'Roving Ward', href: '/roving-ward' },
+  { name: 'Mawkin', href: '/mawkin' },
   { name: 'Writing', href: '/blog' },
   { name: 'About', href: '/about' },
 ];

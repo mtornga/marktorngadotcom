@@ -11,7 +11,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   const { slug, frontmatter } = project;
   const { title, description, href, heroImage, tags, status } = frontmatter;
   const cardHref =
-    slug === 'deeraitrackingresponse' ? '/roving-ward' : href || `/portfolio/${slug}`;
+    slug === 'deeraitrackingresponse' ? '/mawkin' : href || `/portfolio/${slug}`;
 
   return (
     <Link

@@ -13,10 +13,11 @@ function escapeXml(raw: string): string {
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
-  // 'roving-ward' is the public name of the 'deer-ai' workstream key.
+  // 'mawkin' is the public name of the 'deer-ai' workstream key; 'roving-ward' was its short-lived predecessor.
   const requestedStream = searchParams.get('stream');
-  const streamFilter = requestedStream === 'roving-ward' ? 'deer-ai' : requestedStream;
-  const publicStream = streamFilter === 'deer-ai' ? 'roving-ward' : streamFilter;
+  const streamFilter =
+    requestedStream === 'mawkin' || requestedStream === 'roving-ward' ? 'deer-ai' : requestedStream;
+  const publicStream = streamFilter === 'deer-ai' ? 'mawkin' : streamFilter;
 
   const allItems = getUnifiedFeed();
   const items = streamFilter
@@ -42,7 +43,7 @@ export async function GET(request: NextRequest) {
     .map((item) => {
       const pubDate = new Date(item.date || Date.now()).toUTCString();
       const link = `${SITE_URL}${item.href}`;
-      const categories = [item.stream === 'deer-ai' ? 'roving-ward' : item.stream, ...item.tags]
+      const categories = [item.stream === 'deer-ai' ? 'mawkin' : item.stream, ...item.tags]
         .map((c) => `<category>${escapeXml(c)}</category>`)
         .join('');
       return `    <item>

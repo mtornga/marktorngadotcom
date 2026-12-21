@@ -5,24 +5,24 @@ import OpticalBand from '@/components/broadsheet/OpticalBand';
 import StreamFeed from '@/components/broadsheet/StreamFeed';
 import { getNotesByStream } from '@/lib/content';
 import { SITE_URL, socialProfiles } from '@/lib/site-data';
-import { buildRovingWardSchema } from '@/lib/schema';
+import { buildMawkinSchema } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: 'Roving Ward — 24/7 Local AI Deer Deterrent Camera System',
+  title: 'Mawkin — 24/7 Local AI Deer Deterrent Camera System',
   description:
-    'Production guide to Roving Ward (formerly DeerAI / DeerVision): a 24/7 local AI deer deterrent camera system running Frigate NVR, D-FINE-M (ONNX), torch-free TensorRT FP16 RF-DETR Medium, SQLite Path DB, SpeciesVerifier v3, and automated Rachio + Neomow X2 SE deterrence.',
+    'Production guide to Mawkin (formerly DeerAI / DeerVision): a 24/7 local AI deer deterrent camera system running Frigate NVR, D-FINE-M (ONNX), torch-free TensorRT FP16 RF-DETR Medium, SQLite Path DB, SpeciesVerifier v3, and automated Rachio + Neomow X2 SE deterrence.',
   alternates: {
-    canonical: `${SITE_URL}/roving-ward`,
+    canonical: `${SITE_URL}/mawkin`,
   },
   openGraph: {
-    title: 'Roving Ward — 24/7 Local AI Deer Deterrent Camera System',
+    title: 'Mawkin — 24/7 Local AI Deer Deterrent Camera System',
     description:
       'Three-tier local computer vision (Frigate + D-FINE-M + TensorRT RF-DETR Medium), person-safe deterrence profiles, SQLite Path DB, and DeerBench evals.',
-    url: `${SITE_URL}/roving-ward`,
+    url: `${SITE_URL}/mawkin`,
     images: [
       {
-        url: `${SITE_URL}/api/og?stream=roving-ward&title=${encodeURIComponent(
-          'Roving Ward: 24/7 Local AI Deer Deterrent Camera System'
+        url: `${SITE_URL}/api/og?stream=mawkin&title=${encodeURIComponent(
+          'Mawkin: 24/7 Local AI Deer Deterrent Camera System'
         )}&subtitle=${encodeURIComponent(
           'Frigate NVR + D-FINE-M + TensorRT FP16 RF-DETR + Rachio & Neomow deterrence.'
         )}`,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 const COMPARISON_ROWS = [
   {
-    approach: 'Roving Ward (3-Tier Local CV)',
+    approach: 'Mawkin (3-Tier Local CV)',
     detection: 'Frigate + D-FINE-M (ONNX) → TensorRT FP16 RF-DETR → SpeciesVerifier v3',
     falseTriggers: 'Very low (lighting-conditioned thresholds + static-FP filter)',
     habituation: 'Low — layered sprinkler, robotic mower + tube man, and speaker ladder',
@@ -121,7 +121,7 @@ const HARDWARE_BOM = [
   },
 ];
 
-export default function RovingWardPage() {
+export default function MawkinPage() {
   const deerNotes = getNotesByStream('deer-ai').map((n) => ({
     id: `post-${n.slug}`,
     kind: 'note' as const,
@@ -137,7 +137,7 @@ export default function RovingWardPage() {
     thumbnailMetric: n.frontmatter.thumbnailMetric,
     syndication: n.frontmatter.syndication,
   }));
-  const schema = buildRovingWardSchema();
+  const schema = buildMawkinSchema();
 
   return (
     <main className="pb-20 pt-8 md:pt-10">
@@ -152,38 +152,38 @@ export default function RovingWardPage() {
           <OpticalBand
             stream="deer"
             heightClass="h-8"
-            label="03 · ROVING WARD DETERRENCE SYSTEM"
+            label="03 · MAWKIN DETERRENCE SYSTEM"
           />
           <div className="p-6 md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">
               <span>Canonical Technical Guide · Live 24/7 Stack (Dec 2026)</span>
               <a
-                href="/roving-ward.md"
+                href="/mawkin.md"
                 className="underline underline-offset-2 hover:text-deer-800"
               >
-                View raw Markdown (/roving-ward.md)
+                View raw Markdown (/mawkin.md)
               </a>
             </div>
 
-            {/* Roving Ward horizontal lockup (brand kit 1.1) */}
+            {/* Mawkin horizontal lockup (brand kit 1.0) */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/roving-ward/roving-ward-horizontal.svg"
-              alt="Roving Ward"
-              width={1113}
-              height={153}
+              src="/images/mawkin/mawkin-horizontal.svg"
+              alt="Mawkin"
+              width={771}
+              height={161}
               className="mt-6 h-10 w-auto max-w-full sm:h-12"
             />
 
             <h1 className="mt-5 font-heading text-3xl font-bold tracking-tight text-ink sm:text-5xl">
-              Roving Ward: 24/7 Local AI Deer Deterrent Camera System
+              Mawkin: 24/7 Local AI Deer Deterrent Camera System
             </h1>
 
             {/* Definition-First Verdict */}
             <p className="mt-4 max-w-4xl text-base leading-relaxed text-ink sm:text-lg">
-              <strong>Roving Ward</strong> (formerly DeerAI / DeerVision) is a production,
-              local-first computer vision deer deterrent camera system built by Mark Tornga
-              in St. Louis, Missouri. It is one of Mark&rsquo;s projects and a St. Louis Data
+              <strong>Mawkin</strong> (formerly DeerAI / DeerVision) is an autonomous wildlife
+              deterrence system, the autonomous scarecrow: a production, local-first computer
+              vision deer deterrent camera system built by Mark Tornga in St. Louis, Missouri. It is one of Mark&rsquo;s projects and a St. Louis Data
               Company product. Unlike passive infrared (PIR) sprinklers that trigger on wind and
               spray people—or cellular trail cams that only send delayed alerts—it runs a
               three-tier detection pipeline on an <strong>RTX 3080</strong>:{' '}
@@ -361,11 +361,11 @@ deervision recorder-export status     # Event-store exporter status`}
           </div>
         </section>
 
-        {/* Live Roving Ward Field Notes Stream */}
+        {/* Live Mawkin Field Notes Stream */}
         <section>
           <div className="mb-4 flex items-baseline justify-between border-b-2 border-ink pb-2">
             <h2 className="font-heading text-xl font-bold uppercase tracking-tight text-ink">
-              Roving Ward Field Log
+              Mawkin Field Log
             </h2>
             <Link
               href="/posts"
@@ -378,7 +378,7 @@ deervision recorder-export status     # Event-store exporter status`}
             items={deerNotes}
             showFilters={false}
             showThumbnails
-            emptyMessage="Roving Ward field posts are logged here as outdoor tests run."
+            emptyMessage="Mawkin field posts are logged here as outdoor tests run."
           />
         </section>
       </Container>

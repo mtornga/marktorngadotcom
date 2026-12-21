@@ -3,9 +3,9 @@ title: "Three-tier local deer detection: why PIR sprinklers fail in the real wor
 date: "2026-12-12"
 stream: "deer-ai"
 summary: "Static motion sprinklers false-trigger on wind and habituate deer within days. A three-tier local pipeline—Frigate + D-FINE-M, TensorRT FP16 RF-DETR Medium, and SpeciesVerifier v3—confirms wildlife, enforces person safety, and triggers layered deterrence."
-tags: ["roving-ward", "frigate-nvr", "tensorrt", "rf-detr", "d-fine", "rachio"]
+tags: ["mawkin", "frigate-nvr", "tensorrt", "rf-detr", "d-fine", "rachio"]
 thumbnail: "/images/aitinkerers/DeerNightWatchman.png"
-thumbnailAlt: "Roving Ward Night Watchman autonomous monitoring dashboard"
+thumbnailAlt: "Mawkin Night Watchman autonomous monitoring dashboard"
 thumbnailMetric: "3-TIER LOCAL CV"
 syndication:
   x: "https://x.com/marktornga"
@@ -13,11 +13,11 @@ syndication:
 
 Static PIR motion sensors cannot tell a swaying maple branch from a white-tailed deer standing four feet from a garden bed. Worse, firing the same noise or sprinkler arc on every motion trigger teaches deer the perimeter is harmless within a week.
 
-In **Roving Ward** (formerly DeerAI / DeerVision), live video feeds run through a **three-tier local pipeline** on an Ubuntu **RTX 3080** box with zero cloud inference fees:
+In **Mawkin** (formerly DeerAI / DeerVision), live video feeds run through a **three-tier local pipeline** on an Ubuntu **RTX 3080** box with zero cloud inference fees:
 
 1. **Tier 1 (Frigate + D-FINE-M):** `Frigate 0.18.1-tensorrt` running Apache-2.0 **D-FINE-M 640** on two ONNX GPU workers (4 classes: `deer`, `person`, `other_animal`, `robot`) via `go2rtc`.
 2. **Tier 2 (TensorRT FP16 RF-DETR Medium):** A torch-free TensorRT 11.5 FP16 confirm detector (`678 MiB` VRAM, `82–101 ms` 5-view median) checking native 8K (`7680×2160`) frames with lighting-conditioned `night_ir` / `day_visible` thresholds and a snow-resilient static-FP filter.
 3. **Tier 3 (Path DB + SpeciesVerifier v3):** Chained morning ingest persists trajectories in SQLite (`deervision_paths.sqlite3`) and runs buck-vs-doe verification before routine video rotates out.
 4. **Safety & Layered Deterrence:** A whole-frame 300 s person hold and mid-actuation abort guard a **Rachio** sprinkler valve, **Neomow X2 SE** robotic mower (Pi BLE relay), and Duo speaker roar ladder—with NWS freeze and temperature checks.
 
-Full architecture, comparison matrix, and hardware BOM live on the canonical [/roving-ward](/roving-ward) system guide.
+Full architecture, comparison matrix, and hardware BOM live on the canonical [/mawkin](/mawkin) system guide.

@@ -8,7 +8,7 @@ import { SITE_URL } from '@/lib/site-data';
 export const metadata: Metadata = {
   title: 'Posts & Workstreams',
   description:
-    'Frequent engineering posts, St. Louis County data findings, Roving Ward field updates, and essays by Mark Tornga.',
+    'Frequent engineering posts, St. Louis County data findings, Mawkin field updates, and essays by Mark Tornga.',
   alternates: {
     canonical: `${SITE_URL}/posts`,
   },
@@ -46,15 +46,15 @@ export default function PostsIndexPage() {
                   RSS (County)
                 </a>
                 <a
-                  href="/rss.xml?stream=roving-ward"
+                  href="/rss.xml?stream=mawkin"
                   className="border border-rule bg-paper-subtle px-2 py-0.5 text-ink hover:border-ink"
                 >
-                  RSS (Roving Ward)
+                  RSS (Mawkin)
                 </a>
               </div>
             </div>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted sm:text-base">
-              Short technical posts, St. Louis County data receipts, Roving Ward field logs, and
+              Short technical posts, St. Louis County data receipts, Mawkin field logs, and
               longer essays—published canonically here and crossposted to X, Threads, and
               YouTube.
             </p>

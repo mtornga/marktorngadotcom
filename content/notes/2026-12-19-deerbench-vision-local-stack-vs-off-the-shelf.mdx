@@ -2,8 +2,8 @@
 title: "DeerBench Vision: the tuned local stack scores 905, the best cold-start stack 779"
 date: "2026-12-19"
 stream: "deer-ai"
-summary: "Nine end-to-end vision stacks measured locally on one RTX 3080 across detection, segmentation, depth and false-positive resilience. The live Roving Ward stack scores 904.8 of 1,000, and a laser-surveyed lookup table is worth 112 of those points."
-tags: ["roving-ward", "deerbench", "rf-detr", "megadetector", "depth-estimation", "sam-2"]
+summary: "Nine end-to-end vision stacks measured locally on one RTX 3080 across detection, segmentation, depth and false-positive resilience. The live Mawkin stack scores 904.8 of 1,000, and a laser-surveyed lookup table is worth 112 of those points."
+tags: ["mawkin", "deerbench", "rf-detr", "megadetector", "depth-estimation", "sam-2"]
 thumbnail: "/images/posts/deerbench/deerbench-vision-stack-pillars.png"
 thumbnailAlt: "DeerBench Vision index stacked bar chart comparing nine end-to-end vision stacks across four pillars"
 thumbnailMetric: "905 / 1,000"
@@ -11,7 +11,7 @@ syndication:
   x: "https://x.com/marktornga"
 ---
 
-The live [Roving Ward](/roving-ward) vision stack scores **904.8 of 1,000** on the DeerBench Vision index. The best stack that needs no training on my yard, built around OWLv2, scores **779.0**. Everything was measured locally on one RTX 3080, with no cloud spend.
+The live [Mawkin](/mawkin) vision stack scores **904.8 of 1,000** on the DeerBench Vision index. The best stack that needs no training on my yard, built around OWLv2, scores **779.0**. Everything was measured locally on one RTX 3080, with no cloud spend.
 
 DeerBench by St. Louis Data Company scores a whole stack, not one model. The Vision index has four pillars of 250 points:
 
@@ -22,8 +22,8 @@ DeerBench by St. Louis Data Company scores a whole stack, not one model. The Vis
 
 | Stack | Total | P1 Detect | P2 Segment | P3 Depth | P4 Unseen FP |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Roving Ward live (RF-DETR-M + SAM 2.1 + YardGeo LUT) | **904.8** | 184 | 227 | 249 | 245 |
-| Roving Ward, no LiDAR (RF-DETR-M + SAM 2.1 + DA3 Metric Large) | **792.8** | 184 | 227 | 137 | 245 |
+| Mawkin live (RF-DETR-M + SAM 2.1 + YardGeo LUT) | **904.8** | 184 | 227 | 249 | 245 |
+| Mawkin, no LiDAR (RF-DETR-M + SAM 2.1 + DA3 Metric Large) | **792.8** | 184 | 227 | 137 | 245 |
 | OWLv2 cold-start (OWLv2 + GDINO to SAM2 + DA3-Base) | **779.0** | 139 | 213 | 183 | 244 |
 | Open-vocab zero-shot (GDINO-Tiny + GDINO to SAM2 + DA3-Base) | 629.0 | 112 | 213 | 183 | 121 |
 | YOLO11n off-the-shelf (YOLO11n + GrabCut + DA3-Small) | 595.0 | 99 | 131 | 144 | 222 |
@@ -46,12 +46,12 @@ Pillar scores are rounded to whole points. A stack's P1 and P4 scores both come 
 
 ![DeerBench Vision P1: speed, VRAM and quality Pareto frontier for local detectors](/images/posts/deerbench/deerbench-vision-detector-pareto.png)
 
-This is pillar 1 alone, with mean latency per 7680×2160 frame. The Roving Ward confirm detector is RF-DETR-M trained on my own backyard footage plus public COCO person and bird images, with no overlap with these held-out frames. Every other detector runs its public off-the-shelf weights.
+This is pillar 1 alone, with mean latency per 7680×2160 frame. The Mawkin confirm detector is RF-DETR-M trained on my own backyard footage plus public COCO person and bird images, with no overlap with these held-out frames. Every other detector runs its public off-the-shelf weights.
 
 | Detector | P1 score (/250) | Night deer recall | Precision | Latency per 8K frame | Peak VRAM |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Roving Ward confirm detector, tiled | 183.8 | 86.7% | 85.4% | 326 ms | 683 MiB |
-| Roving Ward confirm detector, full frame | 165.9 | 71.8% | 84.9% | 63 ms | 683 MiB |
+| Mawkin confirm detector, tiled | 183.8 | 86.7% | 85.4% | 326 ms | 683 MiB |
+| Mawkin confirm detector, full frame | 165.9 | 71.8% | 84.9% | 63 ms | 683 MiB |
 | OWLv2-B/16 | 138.7 | 63.4% | 57.6% | 153 ms | 870 MiB |
 | MegaDetector v6, tiled | 126.6 | 66.2% | 39.8% | 98 ms | 348 MiB |
 | MegaDetector v6, full frame | 121.0 | 40.7% | 71.8% | 30 ms | 90 MiB |
@@ -105,6 +105,7 @@ For a deterrent that has to decide whether a deer is in the garden bed or ten fe
 
 - One yard, one camera, one GPU. The stack ranking is evidence for this install.
 - The live stack was tuned on this yard and the off-the-shelf stacks were not. That is the comparison I wanted, and it is why the cold-start pillar exists, but the 905 is a home-field number.
-- Daytime is weak for every detector. The best daytime recall on pillar 1 is 16.4% (57 of 348 boxes), and 314 of those boxes are animals other than deer.
+- Daytime deer detection is not tested. The sealed set has no daytime deer: all 465 deer boxes are night infrared. The 348 daytime boxes are 34 people and 314 animals other than deer, most of them tiny (the median box is about 30 pixels across on a 7,680-pixel frame). The tuned detector found 30 of the 34 people and 27 of the 314 small animals, which is where its 16.4% day recall comes from. Eight of the eleven detectors found none of the small animals.
+- That day slice is worth 35 of pillar 1's 250 points, so every detector gives up at least 29 points there. 120 of the 170 day frames also come from a single date.
 - Pillar 2 is 12 animals and pillar 3 is 16 targets. Those pillars rank methods clearly but the samples are small.
 - No confidence intervals are shown. Small gaps between neighbouring rows should be read as ties.

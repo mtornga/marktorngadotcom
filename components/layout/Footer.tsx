@@ -50,8 +50,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/roving-ward" className="hover:text-civic-400">
-                  /roving-ward — Wildlife CV system
+                <Link href="/mawkin" className="hover:text-civic-400">
+                  /mawkin — Wildlife CV system
                 </Link>
               </li>
               <li>

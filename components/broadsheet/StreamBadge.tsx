@@ -32,7 +32,7 @@ const STREAM_STYLES: Record<
   },
   'deer-ai': {
     code: '03',
-    label: 'ROVING WARD',
+    label: 'MAWKIN',
     classes: 'border-rule border-l-[3px] border-l-[#51664D] bg-[#E9F0EA] text-[#15332F]',
   },
   writing: {

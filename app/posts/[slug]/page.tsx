@@ -89,7 +89,7 @@ export default async function PostDetailPage({ params }: PostDetailProps) {
 
   const hubLink =
     normalizedStream === 'deer-ai'
-      ? { href: '/roving-ward', label: 'Roving Ward Hub' }
+      ? { href: '/mawkin', label: 'Mawkin Hub' }
       : normalizedStream === 'county'
         ? { href: '/county', label: 'St. Louis County Data' }
         : { href: '/stl-ai', label: 'St. Louis AI Engineering' };

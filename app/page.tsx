@@ -96,7 +96,7 @@ export default function Home() {
               Core Workstreams
             </h2>
             <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">
-              01 · STL AI &nbsp;/&nbsp; 02 · County Data &nbsp;/&nbsp; 03 · Roving Ward
+              01 · STL AI &nbsp;/&nbsp; 02 · County Data &nbsp;/&nbsp; 03 · Mawkin
             </span>
           </div>
 
@@ -110,7 +110,7 @@ export default function Home() {
                 <OpticalBand
                   stream={hub.stream}
                   heightClass="h-7"
-                  label={`${hub.code} · ${hub.stream === 'county' ? 'COUNTY' : hub.stream === 'deer' ? 'ROVING WARD' : hub.stream.toUpperCase()}`}
+                  label={`${hub.code} · ${hub.stream === 'county' ? 'COUNTY' : hub.stream === 'deer' ? 'MAWKIN' : hub.stream.toUpperCase()}`}
                 />
 
                 <div className="p-3 pb-0">

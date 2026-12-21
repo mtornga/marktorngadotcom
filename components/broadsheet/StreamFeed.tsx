@@ -12,7 +12,7 @@ const FILTERS: { key: FilterKey; label: string; code?: string }[] = [
   { key: 'all', label: 'All' },
   { key: 'ai', label: 'AI Engineering', code: '01' },
   { key: 'county', label: 'County Data', code: '02' },
-  { key: 'deer-ai', label: 'Roving Ward', code: '03' },
+  { key: 'deer-ai', label: 'Mawkin', code: '03' },
   { key: 'writing', label: 'Essays', code: '04' },
 ];
 

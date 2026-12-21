@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: 'About Mark Tornga',
   description:
-    'Mark Tornga is a Lead Analytics Engineer at Mercy, St. Louis County data researcher (Civic Data Commons), and creator of the Roving Ward wildlife deterrence system.',
+    'Mark Tornga is a Lead Analytics Engineer at Mercy, St. Louis County data researcher (Civic Data Commons), and creator of the Mawkin wildlife deterrence system.',
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
@@ -101,8 +101,8 @@ export default function AboutPage() {
                 — Making opaque St. Louis County records and HOA indentures queryable.
               </li>
               <li>
-                <Link href="/roving-ward" className="neo-link">
-                  Roving Ward (/roving-ward)
+                <Link href="/mawkin" className="neo-link">
+                  Mawkin (/mawkin)
                 </Link>{' '}
                 — 24/7 local Frigate + D-FINE-M + TensorRT RF-DETR deterrence, SQLite Path DB, and evals from DeerBench by St. Louis Data Company.
               </li>

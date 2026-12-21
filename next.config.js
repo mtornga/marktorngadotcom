@@ -21,20 +21,31 @@ const nextConfig = {
         destination: '/portfolio/skytimelapse',
         permanent: true,
       },
-      // Roving Ward (formerly DeerAI) lives at the canonical /roving-ward hub
+      // Mawkin (formerly DeerAI) lives at the canonical /mawkin hub
       {
         source: '/portfolio/deeraitrackingresponse',
-        destination: '/roving-ward',
+        destination: '/mawkin',
         permanent: true,
       },
       {
         source: '/deer-ai',
-        destination: '/roving-ward',
+        destination: '/mawkin',
         permanent: true,
       },
       {
         source: '/deer-ai.md',
-        destination: '/roving-ward.md',
+        destination: '/mawkin.md',
+        permanent: true,
+      },
+      // The hub was briefly published as /roving-ward (Dec 2026)
+      {
+        source: '/roving-ward',
+        destination: '/mawkin',
+        permanent: true,
+      },
+      {
+        source: '/roving-ward.md',
+        destination: '/mawkin.md',
         permanent: true,
       },
       // Canonical aliases from early route names to /county and /posts
@@ -58,7 +69,7 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: '/index.md', destination: '/api/md/index' },
-      { source: '/roving-ward.md', destination: '/api/md/roving-ward' },
+      { source: '/mawkin.md', destination: '/api/md/mawkin' },
       { source: '/county.md', destination: '/api/md/county' },
       { source: '/civic.md', destination: '/api/md/county' },
       { source: '/stl-ai.md', destination: '/api/md/stl-ai' },

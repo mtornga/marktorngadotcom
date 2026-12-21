@@ -48,7 +48,7 @@ export function buildHomeMarkdown(): string {
     '',
     `- [St. Louis AI Engineering](${SITE_URL}/stl-ai) ([Markdown](${SITE_URL}/stl-ai.md))`,
     `- [St. Louis County Data / Civic Data Commons](${SITE_URL}/county) ([Markdown](${SITE_URL}/county.md))`,
-    `- [Roving Ward Deterrence System](${SITE_URL}/roving-ward) ([Markdown](${SITE_URL}/roving-ward.md))`,
+    `- [Mawkin Deterrence System](${SITE_URL}/mawkin) ([Markdown](${SITE_URL}/mawkin.md))`,
     `- [About Mark Tornga & AI Stack](${SITE_URL}/about) ([Markdown](${SITE_URL}/about.md))`,
     '',
     `## Enterprise Track Record (12 Organizations)`,
@@ -68,30 +68,30 @@ export function buildHomeMarkdown(): string {
   return lines.join('\n');
 }
 
-/** Public name for a workstream key; the 'deer-ai' key predates the Roving Ward name. */
+/** Public name for a workstream key; the 'deer-ai' key predates the Mawkin name. */
 function streamLabel(stream: string): string {
-  return stream === 'deer-ai' ? 'roving-ward' : stream;
+  return stream === 'deer-ai' ? 'mawkin' : stream;
 }
 
-export function buildRovingWardMarkdown(): string {
+export function buildMawkinMarkdown(): string {
   const deerNotes = getAllNotes().filter((n) => n.frontmatter.stream === 'deer-ai');
   return [
-    `# Roving Ward: 24/7 Local AI Deer Deterrent Camera System`,
+    `# Mawkin: 24/7 Local AI Deer Deterrent Camera System`,
     '',
-    `Canonical URL: ${SITE_URL}/roving-ward`,
+    `Canonical URL: ${SITE_URL}/mawkin`,
     `Author: ${siteIdentity.name} (${siteIdentity.location})`,
     `Repository: https://github.com/mtornga/DeerAITrackingResponse`,
     `YouTube: ${socialProfiles.youtube.url}`,
     '',
     `## Summary Verdict`,
     '',
-    `Roving Ward (formerly DeerAI / DeerVision) is a production, local-first computer vision deer deterrent camera system built by Mark Tornga in St. Louis, Missouri. It is one of Mark's projects and a St. Louis Data Company product. Unlike PIR motion sprinklers that trigger on wind and spray people or cellular trail cameras that only send delayed alerts, it runs a three-tier detection pipeline on an RTX 3080: Frigate 0.18.1-tensorrt with Apache-2.0 D-FINE-M (ONNX), a torch-free TensorRT 11.5 FP16 RF-DETR Medium confirm detector on native 8K (7680x2160) streams, and SpeciesVerifier v3 into a durable SQLite Path DB—triggering person-safe layered deterrence via a Rachio valve, Neomow X2 SE robotic mower, and speaker roar ladder.`,
+    `Mawkin (formerly DeerAI / DeerVision) is an autonomous wildlife deterrence system, the autonomous scarecrow: a production, local-first computer vision deer deterrent camera system built by Mark Tornga in St. Louis, Missouri. It is one of Mark's projects and a St. Louis Data Company product. Unlike PIR motion sprinklers that trigger on wind and spray people or cellular trail cameras that only send delayed alerts, it runs a three-tier detection pipeline on an RTX 3080: Frigate 0.18.1-tensorrt with Apache-2.0 D-FINE-M (ONNX), a torch-free TensorRT 11.5 FP16 RF-DETR Medium confirm detector on native 8K (7680x2160) streams, and SpeciesVerifier v3 into a durable SQLite Path DB—triggering person-safe layered deterrence via a Rachio valve, Neomow X2 SE robotic mower, and speaker roar ladder.`,
     '',
     `## Comparison: 3-Tier Local CV vs. PIR Sprinklers vs. Cellular Trail Cameras`,
     '',
     `| System | Detection Stack | False Triggers | Habituation | Person Safety | Monthly Cloud Fees |`,
     `| :--- | :--- | :--- | :--- | :--- | :--- |`,
-    `| Roving Ward | Frigate + D-FINE-M (ONNX) -> TensorRT FP16 RF-DETR -> SpeciesVerifier v3 | Very low | Low (layered actuators) | Whole-frame 300 s hold & abort | $0/mo (local RTX 3080) |`,
+    `| Mawkin | Frigate + D-FINE-M (ONNX) -> TensorRT FP16 RF-DETR -> SpeciesVerifier v3 | Very low | Low (layered actuators) | Whole-frame 300 s hold & abort | $0/mo (local RTX 3080) |`,
     `| PIR Motion Sprinkler | Heat/motion blob | High (wind, pets, shadows) | High (fixed arc) | Sprays people unconditionally | $0/mo |`,
     `| Cellular AI Trail Cam | Delayed cloud tagging | Moderate | None (no active deterrence) | N/A | $10-$25/mo per camera |`,
     '',
@@ -119,7 +119,7 @@ export function buildRovingWardMarkdown(): string {
     'deervision digest && deervision gallery && deervision mobile',
     '```',
     '',
-    `## Related Roving Ward Posts`,
+    `## Related Mawkin Posts`,
     '',
     ...(deerNotes.length > 0
       ? deerNotes.map(
@@ -256,7 +256,7 @@ export function buildLlmsTxt(): string {
     `- [Homepage](${SITE_URL}/) ([.md](${SITE_URL}/index.md)): Technical Broadsheet overview, workstreams, and latest posts.`,
     `- [St. Louis AI Engineering](${SITE_URL}/stl-ai) ([.md](${SITE_URL}/stl-ai.md)): Regional AI authority, enterprise production receipts, speaking, and selective advisory.`,
     `- [St. Louis County Data](${SITE_URL}/county) ([.md](${SITE_URL}/county.md)): Local government records, HOA indentures, and Civic Data Commons datasets.`,
-    `- [Roving Ward Deterrence System](${SITE_URL}/roving-ward) ([.md](${SITE_URL}/roving-ward.md)): 24/7 local AI deer deterrent camera system (Frigate NVR, D-FINE-M, TensorRT FP16 RF-DETR, SQLite Path DB, Rachio + Neomow X2 SE, DeerBench).`,
+    `- [Mawkin Deterrence System](${SITE_URL}/mawkin) ([.md](${SITE_URL}/mawkin.md)): 24/7 local AI deer deterrent camera system (Frigate NVR, D-FINE-M, TensorRT FP16 RF-DETR, SQLite Path DB, Rachio + Neomow X2 SE, DeerBench).`,
     `- [About Mark Tornga](${SITE_URL}/about) ([.md](${SITE_URL}/about.md)): Biography, Where I Sit in the AI Stack, enterprise background, and talks.`,
     '',
     `## Recent Posts (/posts)`,
@@ -290,7 +290,7 @@ export function buildLlmsTxt(): string {
     `- ${siteIdentity.llc.name}: ${siteIdentity.llc.url}`,
     `- RSS Feed (All): ${SITE_URL}/rss.xml`,
     `- RSS Feed (County): ${SITE_URL}/rss.xml?stream=county`,
-    `- RSS Feed (Roving Ward): ${SITE_URL}/rss.xml?stream=roving-ward`,
+    `- RSS Feed (Mawkin): ${SITE_URL}/rss.xml?stream=mawkin`,
     `- Full Text Corpus: ${SITE_URL}/llms-full.txt`,
   ].join('\n');
 }
@@ -304,7 +304,7 @@ export function buildLlmsFullTxt(): string {
     '\n---\n',
     buildStlAiMarkdown(),
     '\n---\n',
-    buildRovingWardMarkdown(),
+    buildMawkinMarkdown(),
     '\n---\n',
     buildCountyMarkdown(),
     '\n---\n',
@@ -334,9 +334,10 @@ export function resolvePageMarkdown(slugParts: string[]): string | null {
       case 'index':
       case 'home':
         return buildHomeMarkdown();
+      case 'mawkin':
       case 'roving-ward':
       case 'deer-ai':
-        return buildRovingWardMarkdown();
+        return buildMawkinMarkdown();
       case 'county':
       case 'civic':
         return buildCountyMarkdown();
@@ -388,7 +389,7 @@ export function resolvePageMarkdown(slugParts: string[]): string | null {
 
     if (section === 'portfolio') {
       if (slug === 'deeraitrackingresponse') {
-        return buildRovingWardMarkdown();
+        return buildMawkinMarkdown();
       }
       const project = getProjectBySlug(slug);
       if (!project) return null;

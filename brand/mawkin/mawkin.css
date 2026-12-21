@@ -1,0 +1,27 @@
+/* Mawkin 1.0 | sRGB. Scope these variables to your site as needed. */
+:root {
+  --mawkin-bookcloth-green: #203E35;
+  --mawkin-deep-evergreen: #122921;
+  --mawkin-blackened-iron: #292C2B;
+  --mawkin-aged-brass: #C5A260;
+  --mawkin-antler-ivory: #EBE2C9;
+  --mawkin-limestone: #DFD0B3;
+
+  --mawkin-surface: var(--mawkin-antler-ivory);
+  --mawkin-text: var(--mawkin-blackened-iron);
+  --mawkin-heading: var(--mawkin-deep-evergreen);
+  --mawkin-accent: var(--mawkin-bookcloth-green);
+
+  /* Suggested text styles. Use the supplied artwork for the wordmark. */
+  --mawkin-serif: Georgia, "Times New Roman", serif;
+  --mawkin-sans: Arial, Helvetica, sans-serif;
+  --mawkin-body-size: 1rem;
+  --mawkin-body-leading: 1.5;
+  --mawkin-heading-leading: 1.15;
+}
+.mawkin-dark {
+  --mawkin-surface: var(--mawkin-deep-evergreen);
+  --mawkin-text: var(--mawkin-antler-ivory);
+  --mawkin-heading: var(--mawkin-antler-ivory);
+  --mawkin-accent: var(--mawkin-aged-brass);
+}

@@ -29,7 +29,7 @@ const STREAM_THEMES = {
     accent: '#173C4A',
   },
   'deer-ai': {
-    code: '03 / ROVING WARD',
+    code: '03 / MAWKIN',
     bg: 'linear-gradient(135deg, #08130F 0%, #15332F 48%, #51664D 80%, #A5A36E 100%)',
     swatches: ['#08130F', '#15332F', '#51664D', '#A5A36E', '#E3D7A4'],
     accent: '#15332F',
@@ -49,10 +49,10 @@ export async function GET(request: NextRequest) {
     searchParams.get('subtitle') ||
     'Production AI systems, St. Louis County data research, and autonomous wildlife-deterrence hardware.'
   ).slice(0, 180);
-  // 'roving-ward' is the public name of the 'deer-ai' workstream key.
+  // 'mawkin' is the public name of the 'deer-ai' workstream key; 'roving-ward' was its short-lived predecessor.
   const requestedStream = searchParams.get('stream') || 'ai';
   const rawStream = (
-    requestedStream === 'roving-ward' ? 'deer-ai' : requestedStream
+    requestedStream === 'mawkin' || requestedStream === 'roving-ward' ? 'deer-ai' : requestedStream
   ) as keyof typeof STREAM_THEMES;
   const theme = STREAM_THEMES[rawStream] || STREAM_THEMES.ai;
 
