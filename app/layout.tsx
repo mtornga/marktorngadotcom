@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import { Suspense } from 'react';
 import './globals.css';
 import Header from '@/components/layout/Header';
@@ -8,23 +8,36 @@ import VisitTracker from '@/components/analytics/VisitTracker';
 import { SITE_URL, knowsAboutTopics, siteIdentity } from '@/lib/site-data';
 import { buildRootGraphSchema } from '@/lib/schema';
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '700'],
+// Fonts are self-hosted from app/fonts (latin subsets of the Google Fonts variable files; see
+// app/fonts/README.md). Each weight is declared separately, as Google Fonts declared them, so the
+// browser picks the same face for every weight the site asks for.
+const spaceGrotesk = localFont({
+  src: [
+    { path: './fonts/space-grotesk-latin.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/space-grotesk-latin.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-space-grotesk',
   display: 'swap',
 });
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const inter = localFont({
+  src: [
+    { path: './fonts/inter-latin.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/inter-latin.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/inter-latin.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/inter-latin.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-inter',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const jetbrainsMono = localFont({
+  src: [
+    { path: './fonts/jetbrains-mono-latin.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/jetbrains-mono-latin.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/jetbrains-mono-latin.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/jetbrains-mono-latin.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-jetbrains-mono',
   display: 'swap',
 });
