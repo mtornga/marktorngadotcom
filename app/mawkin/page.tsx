@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Container from '@/components/layout/Container';
 import OpticalBand from '@/components/broadsheet/OpticalBand';
 import StreamFeed from '@/components/broadsheet/StreamFeed';
+import MawkinComic from '@/components/mawkin/MawkinComic';
 import { getNotesByStream } from '@/lib/content';
 import { SITE_URL, socialProfiles } from '@/lib/site-data';
 import { buildMawkinSchema } from '@/lib/schema';
@@ -210,6 +211,22 @@ export default function MawkinPage() {
             </div>
           </div>
         </header>
+
+        {/* Plain-English explainer strip */}
+        <section aria-labelledby="explainer-heading">
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-ink pb-2">
+            <h2
+              id="explainer-heading"
+              className="font-heading text-2xl font-bold tracking-tight text-ink"
+            >
+              How Mawkin Works, in Three Panels
+            </h2>
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint">
+              The no-jargon version
+            </span>
+          </div>
+          <MawkinComic />
+        </section>
 
         {/* System Comparison Matrix */}
         <section aria-labelledby="comparison-heading">
