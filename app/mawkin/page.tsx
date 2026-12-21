@@ -197,14 +197,6 @@ export default function MawkinPage() {
 
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href="https://github.com/mtornga/DeerAITrackingResponse"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="neo-button-primary"
-              >
-                GitHub: DeerAITrackingResponse ↗
-              </a>
-              <a
                 href={socialProfiles.youtube.url}
                 target="_blank"
                 rel="noopener noreferrer"

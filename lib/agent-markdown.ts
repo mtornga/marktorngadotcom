@@ -80,7 +80,6 @@ export function buildMawkinMarkdown(): string {
     '',
     `Canonical URL: ${SITE_URL}/mawkin`,
     `Author: ${siteIdentity.name} (${siteIdentity.location})`,
-    `Repository: https://github.com/mtornga/DeerAITrackingResponse`,
     `YouTube: ${socialProfiles.youtube.url}`,
     '',
     `## Summary Verdict`,

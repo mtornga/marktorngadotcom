@@ -96,7 +96,6 @@ export function buildMawkinSchema() {
       {
         '@type': 'SoftwareSourceCode',
         name: 'DeerAITrackingResponse',
-        codeRepository: 'https://github.com/mtornga/DeerAITrackingResponse',
         programmingLanguage: ['Python', 'SQL', 'Kotlin'],
         author: { '@id': `${SITE_URL}/#person` },
         description:
